@@ -2105,6 +2105,24 @@ window.__bpState = function(){
   };
 };
 
+/* QA-only helper (enabled with ?qa=1): renders a finished round from given stats through the real finishGame pipeline, for verification of the sellout/king result & card flow. Not used in normal play. */
+if (/[?&]qa=1(?:&|$)/.test(location.search)) {
+  window.__bpQaFinish = function(o){
+    o = o || {};
+    var c = o.counts || {};
+    money = Math.max(0, +o.money || 0);
+    sold = Math.max(0, +o.sold || 0);
+    maxCombo = Math.max(0, +o.maxCombo || 0);
+    burnt = Math.max(0, +o.burnt || 0);
+    wasted = Math.max(0, +o.wasted || 0);
+    soldBy = { redbean: Math.max(0, +c.redbean || 0), custard: Math.max(0, +c.custard || 0), pizza: Math.max(0, +c.pizza || 0) };
+    if (o.owner) owner = String(o.owner).slice(0, 12);
+    running = true;
+    finishGame();
+    return { screen: screenName, king: !!result.king, fortuneKey: result.fortuneKey, gradeKey: result.gradeKey };
+  };
+}
+
 })();
 </script>
 </body>
