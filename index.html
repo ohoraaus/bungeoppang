@@ -1205,6 +1205,9 @@ function koreanDate(d){
   var wd = ['일','월','화','수','목','금','토'];
   return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + wd[d.getDay()] + ')';
 }
+function ownerHonorific(o){
+  return /사장님$/.test((o || '').trim()) ? o : o + ' 사장님';
+}
 
 function finishGame(){
   if (!running) return;
@@ -1362,7 +1365,7 @@ function buildCardCanvas(){
   x.fillStyle = '#8E4A15'; x.font = '700 32px ' + F_BODY;
   x.fillText('🐟 붕어빵 굽기 타이쿤 · 영업 일지', W / 2, 112);
   x.fillStyle = '#6B3A12'; x.font = '600 27px ' + F_BODY;
-  x.fillText(R.dateLabel + ' · 사장님 ' + R.owner, W / 2, 154);
+  x.fillText(R.dateLabel + ' · ' + R.owner, W / 2, 154);
 
   // decorative fish
   drawCardFish(x, 150, 250, 0.8, false, fortuneFill);
@@ -1447,7 +1450,7 @@ function buildCardCanvas(){
 
   // footer
   x.fillStyle = '#8E4A15'; x.font = '400 30px ' + F_TITLE;
-  x.fillText('오늘도 수고했어요, ' + R.owner + ' 사장님!', W / 2, 1244, 760);
+  x.fillText('오늘도 수고했어요, ' + ownerHonorific(R.owner) + '!', W / 2, 1244, 760);
   x.fillStyle = '#A57345'; x.font = '700 21px ' + F_BODY;
   x.fillText('🐟 붕어빵 굽기 타이쿤 · threads @ohoraaus · ohoraaus.github.io/bungeoppang', W / 2, 1282, 900);
 
