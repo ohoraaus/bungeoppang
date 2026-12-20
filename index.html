@@ -172,11 +172,11 @@ button{font-family:inherit;}
 .cust-bubble .cust-emoji{font-size:14px;}
 .cust-bubble .cust-qty{color:#c0392b; font-size:13.5px;}
 
-.molds{flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:9px; padding-bottom:2px;}
+.molds{flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:min-content; gap:9px; padding:2px 0; align-content:center;}
 .mold{
   position:relative; padding:0; border:0; background:linear-gradient(180deg,#4a3527,#35251b); border-radius:20px; cursor:pointer;
   box-shadow:inset 0 3px 0 #634b39, 0 4px 0 #1f140d, 0 8px 14px rgba(60,30,5,.28);
-  touch-action:manipulation; overflow:visible; min-height:120px;
+  touch-action:manipulation; overflow:visible; width:100%; aspect-ratio:1 / 0.86; min-height:112px; max-height:232px;
   -webkit-appearance:none; appearance:none;
 }
 .mold:active{transform:translateY(2px); box-shadow:inset 0 3px 0 #634b39, 0 2px 0 #1f140d;}
@@ -185,7 +185,7 @@ button{font-family:inherit;}
   background:radial-gradient(ellipse at 50% 42%, #33241a 0%, #1a100a 100%);
   box-shadow:inset 0 2px 8px rgba(0,0,0,.75), inset 0 -2px 0 rgba(255,255,255,.07);
 }
-.mold .fish{position:absolute; left:50%; top:46%; width:94%; transform:translate(-50%,-50%); overflow:visible; pointer-events:none;}
+.mold .fish{position:absolute; left:50%; top:45%; width:97%; transform:translate(-50%,-50%); overflow:visible; pointer-events:none;}
 .mold .f-cavity{opacity:1; transition:opacity .15s;}
 
 /* fish svg colors */
@@ -262,7 +262,7 @@ button{font-family:inherit;}
 .empty-mark b{font-size:30px; font-weight:400; line-height:1; color:#e7c69a;}
 .mold[data-state="empty"] .empty-mark{display:flex;}
 .burnt-skull{
-  display:none; position:absolute; left:50%; top:44%; transform:translate(-50%,-50%); font-size:42px;
+  display:none; position:absolute; left:24%; top:27%; transform:translate(-50%,-50%); font-size:29px;
   filter:drop-shadow(0 2px 3px rgba(0,0,0,.6)); pointer-events:none; animation:shiver .32s infinite alternate;
 }
 .mold[data-state="burnt"] .burnt-skull{display:block;}
@@ -1185,7 +1185,7 @@ function startGame(){
 function gradeFor(m){
   if (m >= 27000) return { emoji:'👑', title:'전설의 포장마차 CEO', desc:'오늘 동네 붕어빵계를 평정했어요!' };
   if (m >= 15000) return { emoji:'🔥', title:'줄 서는 붕세권 맛집', desc:'손님이 줄을 서네요. 내일도 대박 예감!' };
-  if (m >= 5000)  return { emoji:'🐟', title:'정겨운 동네 붕어빵집', desc:'따뜻한 온기가 동네에 퍼졌어요.' };
+  if (m >= 3000)  return { emoji:'🐟', title:'정겨운 동네 붕어빵집', desc:'따뜻한 온기가 동네에 퍼졌어요.' };
   return { emoji:'💨', title:'숯검댕이 견습생', desc:'다음엔 더 노릇노릇하게 구워봐요!' };
 }
 
