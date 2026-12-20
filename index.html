@@ -19,16 +19,42 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#FFF6E6; --cream2:#FBE8C8; --paper:#FFFBF2;
   --caramel:#C9782E; --caramel-d:#8E4A15; --caramel-l:#E8AE5E;
   --bean:#7B2D26; --ink:#3E2415; --ink2:#6B3A12;
   --line-soft:#E7C08D;
-  --font-title:'Jua','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-  --font-body:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --font-title:'Jua','Noto Sans KR','Noto Sans JP','Noto Sans TC','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --font-body:'Noto Sans KR','Noto Sans JP','Noto Sans TC','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
 }
+html[lang="ja"]{--font-title:'Noto Sans JP','Noto Sans KR','Malgun Gothic',sans-serif; --font-body:'Noto Sans JP','Noto Sans KR','Malgun Gothic',sans-serif;}
+html[lang^="zh"]{--font-title:'Noto Sans TC','Noto Sans KR','Malgun Gothic',sans-serif; --font-body:'Noto Sans TC','Noto Sans KR','Malgun Gothic',sans-serif;}
+html[lang="ja"] .title-block h1, html[lang^="zh"] .title-block h1,
+html[lang="ja"] .btn-primary, html[lang^="zh"] .btn-primary,
+html[lang="ja"] .btn-ghost, html[lang^="zh"] .btn-ghost,
+html[lang="ja"] .btn-lang, html[lang^="zh"] .btn-lang,
+html[lang="ja"] .grade-title, html[lang^="zh"] .grade-title,
+html[lang="ja"] .fortune-title, html[lang^="zh"] .fortune-title,
+html[lang="ja"] .fortune-kicker, html[lang^="zh"] .fortune-kicker,
+html[lang="ja"] .queue-title, html[lang^="zh"] .queue-title,
+html[lang="ja"] .res-kicker, html[lang^="zh"] .res-kicker,
+html[lang="ja"] .result-head h2, html[lang^="zh"] .result-head h2,
+html[lang="ja"] .hud-pill, html[lang^="zh"] .hud-pill,
+html[lang="ja"] .mat .m-name, html[lang^="zh"] .mat .m-name,
+html[lang="ja"] .slot-hint, html[lang^="zh"] .slot-hint,
+html[lang="ja"] .cust-bubble, html[lang^="zh"] .cust-bubble,
+html[lang="ja"] .title-kicker, html[lang^="zh"] .title-kicker,
+html[lang="ja"] .step-num, html[lang^="zh"] .step-num,
+html[lang="ja"] .howto b, html[lang^="zh"] .howto b,
+html[lang="ja"] .owner-box label, html[lang^="zh"] .owner-box label,
+html[lang="ja"] .lang-opt, html[lang^="zh"] .lang-opt,
+html[lang="ja"] .lang-sheet-title, html[lang^="zh"] .lang-sheet-title,
+html[lang="ja"] .empty-mark, html[lang^="zh"] .empty-mark,
+html[lang="ja"] .float-txt, html[lang^="zh"] .float-txt,
+html[lang="ja"] .stat b, html[lang^="zh"] .stat b,
+html[lang="ja"] .fill-chip, html[lang^="zh"] .fill-chip{font-weight:800;}
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
 html,body{height:100%; margin:0;}
 body{
@@ -53,6 +79,30 @@ button{font-family:inherit;}
 .screen.active{display:flex; animation:screenIn .28s ease-out;}
 @keyframes screenIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
 
+/* ---------- language ---------- */
+.lang-bar{display:flex; justify-content:flex-end; margin:4px 0 -6px; flex:0 0 auto;}
+.btn-lang{
+  border:2px solid #e3b77e; background:#FFF8EC; color:#7B2D26; font-family:var(--font-title);
+  font-size:12.5px; padding:4px 10px; border-radius:999px; box-shadow:0 2px 0 #d9a45e;
+  cursor:pointer; line-height:1.35; white-space:nowrap;
+}
+.btn-lang:active{transform:translateY(2px); box-shadow:none;}
+.btn-lang.lang-hud{flex:0 0 auto; padding:3px 7px; font-size:11.5px; border-radius:12px; height:34px;}
+.lang-modal{position:absolute; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:18px;}
+.lang-modal[hidden]{display:none;}
+.lang-mask{position:absolute; inset:0; background:rgba(30,16,8,.58);}
+.lang-sheet{position:relative; width:100%; max-width:330px; background:#FFF8EC; border:2px solid #E3B77E; border-radius:24px; padding:14px 14px 12px; box-shadow:0 14px 34px rgba(0,0,0,.4); animation:screenIn .2s ease-out;}
+.lang-sheet-title{text-align:center; font-family:var(--font-title); font-size:17px; color:#8E4A15; margin-bottom:8px;}
+.lang-opt{
+  width:100%; display:flex; align-items:center; justify-content:space-between; padding:11px 14px; margin-top:7px;
+  border-radius:16px; border:2px solid #EAC38F; background:#fff; font-family:var(--font-title); font-size:17px;
+  color:#5A2D12; cursor:pointer; box-shadow:0 2px 0 #e3c79f;
+}
+.lang-opt small{font-family:var(--font-body); font-size:10.5px; color:#a1734a; font-weight:700;}
+.lang-opt.active{background:linear-gradient(180deg,#ffd98c,#f4ad4d); border-color:#8E4A15; box-shadow:0 2px 0 #8E4A15;}
+.lang-opt.active small{color:#7a3b10;}
+.lang-opt.active::after{content:'✔'; margin-left:8px; color:#7B2D26; font-size:14px;}
+
 /* ---------- START ---------- */
 #screen-start{padding-top:0;}
 .awning{
@@ -67,8 +117,8 @@ button{font-family:inherit;}
              radial-gradient(circle at 13px 0, #c0392b 0 9px, transparent 10px) 26px 0/52px 12px repeat-x;
   opacity:.95;
 }
-.start-wrap{display:flex; flex-direction:column; align-items:center; padding-top:12px; flex:1;}
-.lamp-row{font-size:24px; line-height:1; margin-top:10px; filter:drop-shadow(0 0 10px rgba(255,170,60,.7)); animation:lampSway 2.4s ease-in-out infinite alternate;}
+.start-wrap{display:flex; flex-direction:column; align-items:center; padding-top:4px; flex:1;}
+.lamp-row{font-size:24px; line-height:1; margin-top:8px; filter:drop-shadow(0 0 10px rgba(255,170,60,.7)); animation:lampSway 2.4s ease-in-out infinite alternate;}
 @keyframes lampSway{from{transform:rotate(-5deg);} to{transform:rotate(5deg);}}
 .title-block{text-align:center; position:relative; padding-top:2px;}
 .title-block::before{
@@ -78,12 +128,12 @@ button{font-family:inherit;}
 }
 .hero-fish{width:170px; margin:0 auto -6px; position:relative; filter:drop-shadow(0 8px 10px rgba(120,60,10,.25)); transform:rotate(-4deg); --fish:#E8AD5A; --shade:#C57C2C; --line:#8E4A15; --fill:#7B2D26;}
 .hero-fish svg{width:100%; height:auto; display:block;}
-.title-kicker{display:inline-block; font-family:var(--font-title); font-size:14px; color:#fff; background:linear-gradient(180deg,#e0682b,#c0392b); padding:3px 14px; border-radius:999px; box-shadow:0 2px 0 #8e2a1c; position:relative;}
+.title-kicker{display:inline-block; font-family:var(--font-title); font-size:14px; color:#fff; background:linear-gradient(180deg,#e0682b,#c0392b); padding:3px 14px; border-radius:999px; box-shadow:0 2px 0 #8e2a1c; position:relative; letter-spacing:.01em;}
 .title-block h1{margin:6px 0 2px; font-family:var(--font-title); font-weight:400; font-size:46px; line-height:1.05; color:#5a2d12; letter-spacing:-.01em; text-shadow:0 3px 0 #fff3dc;}
 .title-block h1 span{color:#c0392b; font-size:54px; text-shadow:0 3px 0 #ffe0b0, 0 6px 0 rgba(142,74,21,.18);}
 .subtitle{margin:4px 0 0; font-size:13px; color:#8a5a33; font-weight:700;}
 .owner-box{
-  width:100%; margin-top:14px; background:var(--paper); border:2px solid var(--line-soft);
+  width:100%; margin-top:12px; background:var(--paper); border:2px solid var(--line-soft);
   border-radius:18px; padding:8px 12px 10px; box-shadow:0 3px 0 #ddb075;
 }
 .owner-box label{display:block; font-family:var(--font-title); font-size:14px; color:var(--caramel-d); margin-bottom:5px;}
@@ -116,20 +166,20 @@ button{font-family:inherit;}
 .btn-primary:active{transform:translateY(3px); box-shadow:0 2px 0 #a8461a;}
 .threads-link{
   margin-top:12px; font-size:12.5px; color:#8e4a15; font-weight:700; text-decoration:none;
-  background:rgba(255,246,230,.8); padding:6px 14px; border-radius:999px; border:1.5px dashed #d8a868;
+  background:rgba(255,246,230,.8); padding:6px 14px; border-radius:999px; border:1.5px dashed #d8a868; text-align:center;
 }
 .threads-link:active{opacity:.7;}
 
 /* ---------- GAME ---------- */
 #screen-game{gap:0; overflow:hidden;}
 .hud{display:flex; flex-direction:column; gap:6px; margin-bottom:7px;}
-.hud-row{display:flex; align-items:center; gap:6px;}
+.hud-row{display:flex; align-items:center; gap:5px;}
 .hud-pill{
-  background:#FFF8EC; border:2px solid #e3b77e; border-radius:999px; padding:3px 10px;
-  font-family:var(--font-title); font-size:13.5px; color:var(--ink2); box-shadow:0 2px 0 #d9a45e; white-space:nowrap;
-  display:inline-flex; align-items:baseline; gap:3px;
+  background:#FFF8EC; border:2px solid #e3b77e; border-radius:999px; padding:3px 8px;
+  font-family:var(--font-title); font-size:13px; color:var(--ink2); box-shadow:0 2px 0 #d9a45e; white-space:nowrap;
+  display:inline-flex; align-items:baseline; gap:2px;
 }
-.hud-pill b{font-size:16px; font-weight:400;}
+.hud-pill b{font-size:15px; font-weight:400;}
 .hud-pill.money{margin-left:auto; background:#FFF0CC; color:#8e3a12;}
 .hud-pill.money b{color:#c0392b;}
 .hud-pill.combo{background:#FFE9DA;}
@@ -145,9 +195,9 @@ button{font-family:inherit;}
 .timebar i{display:block; height:100%; width:100%; background:linear-gradient(90deg,#f6b24a,#e0672b); border-radius:999px;}
 .timebar.urgent i{background:linear-gradient(90deg,#f05a2e,#b41c12);}
 
-.queue-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:4px;}
-.queue-title{font-family:var(--font-title); font-size:14px; color:#6b3a12;}
-.queue-sub{font-size:10.5px; color:#a1734a; font-weight:700;}
+.queue-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:4px; gap:6px;}
+.queue-title{font-family:var(--font-title); font-size:14px; color:#6b3a12; white-space:nowrap;}
+.queue-sub{font-size:10.5px; color:#a1734a; font-weight:700; text-align:right;}
 .customers{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:8px; min-height:74px;}
 .customer{
   display:flex; flex-direction:column; align-items:center; gap:2px; position:relative;
@@ -167,10 +217,12 @@ button{font-family:inherit;}
 .cust-bubble{
   position:relative; background:#fff; border:2px solid #e3b77e; border-radius:12px; padding:3px 7px;
   display:flex; align-items:center; gap:3px; box-shadow:0 2px 0 #dcae74; white-space:nowrap; font-family:var(--font-title); font-size:12.5px; color:#5a2d12;
+  max-width:100%;
 }
 .cust-bubble::before{content:''; position:absolute; left:50%; top:-6px; transform:translateX(-50%); border:5px solid transparent; border-bottom-color:#e3b77e; border-top:0;}
 .cust-bubble .cust-emoji{font-size:14px;}
 .cust-bubble .cust-qty{color:#c0392b; font-size:13.5px;}
+.cust-name{overflow:hidden; text-overflow:ellipsis;}
 
 .molds{flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:min-content; gap:9px; padding:2px 0; align-content:center;}
 .mold{
@@ -241,6 +293,7 @@ button{font-family:inherit;}
   position:absolute; left:7px; top:7px; display:none; align-items:center; gap:2px;
   background:#FFF8EC; color:#5a2d12; font-family:var(--font-title); font-size:11.5px; padding:1px 7px 1px 5px;
   border-radius:999px; box-shadow:0 2px 0 rgba(0,0,0,.3); pointer-events:none; line-height:1.5;
+  max-width:78%; overflow:hidden; white-space:nowrap;
 }
 .fill-chip em{font-style:normal; font-size:12px;}
 .fill-chip b{font-weight:400;}
@@ -274,18 +327,17 @@ button{font-family:inherit;}
   from{box-shadow:inset 0 3px 0 #634b39, 0 4px 0 #1f140d, 0 0 0 0 rgba(255,190,70,0), 0 8px 14px rgba(60,30,5,.28);}
   to{box-shadow:inset 0 3px 0 #634b39, 0 4px 0 #1f140d, 0 0 0 5px rgba(255,190,70,.6), 0 0 22px rgba(255,170,40,.85);}
 }
-.mold.golden.flip-anim{animation:flipFish .38s ease-in-out, goldenGlow .5s ease-in-out infinite alternate;}
 
 .palette{display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-top:8px;}
 .mat{
   position:relative; border:2px solid #e2b57c; background:#FFF8EC; border-radius:15px; padding:7px 3px 5px;
   display:flex; flex-direction:column; align-items:center; gap:1px; color:#6b3a12; cursor:pointer;
   box-shadow:0 3px 0 #d9a45e; transition:transform .08s, box-shadow .08s, background .12s;
-  touch-action:manipulation; -webkit-appearance:none; appearance:none;
+  touch-action:manipulation; -webkit-appearance:none; appearance:none; min-width:0;
 }
 .mat .m-emoji{font-size:23px; line-height:1.1;}
-.mat .m-name{font-family:var(--font-title); font-size:15px; line-height:1.15;}
-.mat .m-price{font-size:10px; color:#a86a37; font-weight:700; line-height:1.2;}
+.mat .m-name{font-family:var(--font-title); font-size:15px; line-height:1.15; white-space:nowrap;}
+.mat .m-price{font-size:10px; color:#a86a37; font-weight:700; line-height:1.2; white-space:nowrap;}
 .mat.selected{
   background:linear-gradient(180deg,#ffd98c,#f4ad4d); border-color:#8e4a15; color:#4a2409;
   box-shadow:0 3px 0 #8e4a15, 0 0 0 3px rgba(255,196,92,.45); transform:translateY(-2px);
@@ -300,7 +352,7 @@ button{font-family:inherit;}
 .mat.selected:active{box-shadow:0 1px 0 #8e4a15;}
 
 /* ---------- RESULT ---------- */
-#screen-result{gap:9px; padding-top:12px;}
+#screen-result{gap:9px; padding-top:10px;}
 .result-head{text-align:center;}
 .res-kicker{font-family:var(--font-title); font-size:14px; color:#b9521e;}
 .result-head h2{margin:0; font-family:var(--font-title); font-weight:400; font-size:25px; color:#5a2d12;}
@@ -331,7 +383,7 @@ button{font-family:inherit;}
 .fortune-mix{font-size:11px; font-weight:700; color:#9a6b3f; margin-top:2px;}
 .fortune-line{margin:7px 0 8px; font-size:13.5px; line-height:1.5; color:#4A2C1A; font-weight:600; word-break:keep-all;}
 .fortune-tags{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
-.ftag{background:#fff; border:1.5px solid #EAC38F; border-radius:12px; padding:5px 8px 6px;}
+.ftag{background:#fff; border:1.5px solid #EAC38F; border-radius:12px; padding:5px 8px 6px; min-width:0;}
 .ftag span{display:block; font-size:10px; font-weight:700; color:#a57345;}
 .ftag b{display:block; font-size:12px; color:#5A2D12; line-height:1.32; word-break:keep-all;}
 .result-bottom{display:grid; grid-template-columns:122px 1fr; gap:9px; align-items:start;}
@@ -393,25 +445,26 @@ button{font-family:inherit;}
   <!-- ================= START ================= -->
   <section id="screen-start" class="screen active" aria-label="시작 화면">
     <div class="awning" aria-hidden="true"></div>
+    <div class="lang-bar"><button type="button" class="btn-lang js-lang" aria-label="Language">🌐 한국어 ▾</button></div>
     <div class="start-wrap">
       <div class="lamp-row" aria-hidden="true">🏮</div>
       <div class="title-block">
         <div class="hero-fish js-hero-fish" aria-hidden="true"></div>
-        <div class="title-kicker">🔥 45초 스피드 영업</div>
-        <h1>붕어빵 굽기<br><span>타이쿤</span></h1>
-        <p class="subtitle">뜨끈한 겨울 포장마차, 오늘의 사장님은 바로 나!</p>
+        <div class="title-kicker" data-i18n="kicker">🔥 45초 스피드 영업</div>
+        <h1><span class="t1" data-i18n="title1" style="color:inherit;font-size:inherit;text-shadow:inherit;">붕어빵 굽기</span><br><span data-i18n="title2">타이쿤</span></h1>
+        <p class="subtitle" data-i18n="subtitle">뜨끈한 겨울 포장마차, 오늘의 사장님은 바로 나!</p>
       </div>
       <div class="owner-box">
-        <label for="owner-name">👩‍🍳 사장님 이름</label>
+        <label for="owner-name" data-i18n="ownerLabel">👩‍🍳 사장님 이름</label>
         <input id="owner-name" type="text" maxlength="12" placeholder="미입력 시 '붕어빵 사장님'" autocomplete="off" enterkeyhint="done">
       </div>
       <ol class="howto">
-        <li><span class="step-num">1</span><span class="step-ico">🥣</span><div><b>반죽 붓기</b><small>재료를 고르고 빈 틀을 콕!</small></div></li>
-        <li><span class="step-num">2</span><span class="step-ico">🫘</span><div><b>앙금 넣기</b><small>팥·슈크림·피자로 손님 주문 맞추기</small></div></li>
-        <li><span class="step-num">3</span><span class="step-ico">🔄</span><div><b>뒤집고 꺼내기</b><small>노릇노릇해질 때 탭! 탄 건 탭해서 버리기</small></div></li>
+        <li><span class="step-num">1</span><span class="step-ico">🥣</span><div><b data-i18n="how1t">반죽 붓기</b><small data-i18n="how1d">재료를 고르고 빈 틀을 콕!</small></div></li>
+        <li><span class="step-num">2</span><span class="step-ico">🫘</span><div><b data-i18n="how2t">앙금 넣기</b><small data-i18n="how2d">팥·슈크림·피자로 손님 주문 맞추기</small></div></li>
+        <li><span class="step-num">3</span><span class="step-ico">🔄</span><div><b data-i18n="how3t">뒤집고 꺼내기</b><small data-i18n="how3d">노릇노릇해질 때 탭! 탄 건 탭해서 버리기</small></div></li>
       </ol>
-      <button id="btn-start" type="button" class="btn-primary">영업 시작하기 🔥</button>
-      <a class="threads-link" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener">🧵 @ohoraaus 스레드 구경하기</a>
+      <button id="btn-start" type="button" class="btn-primary" data-i18n="startBtn">영업 시작하기 🔥</button>
+      <a class="threads-link" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener" data-i18n="threadsLink">🧵 @ohoraaus 스레드 구경하기</a>
     </div>
   </section>
 
@@ -419,32 +472,34 @@ button{font-family:inherit;}
   <section id="screen-game" class="screen" aria-label="게임 화면">
     <div class="hud">
       <div class="hud-row">
-        <div class="hud-pill time">⏱ <b id="hud-time">45</b>초</div>
-        <div class="hud-pill money" id="money-pill">💰 <b id="hud-money">0</b>원</div>
-        <div class="hud-pill combo" id="combo-pill">🔥 <b id="hud-combo">0</b>콤보</div>
+        <div class="hud-pill time">⏱ <b id="hud-time">45</b><span data-i18n="secUnit">초</span></div>
+        <div class="hud-pill money" id="money-pill">💰 <b id="hud-money">0원</b></div>
+        <div class="hud-pill combo" id="combo-pill">🔥 <b id="hud-combo">0</b><span data-i18n="comboUnit">콤보</span></div>
+        <button id="btn-lang-hud" type="button" class="btn-lang lang-hud js-lang" aria-label="Language">🌐 KO</button>
         <button id="btn-mute" type="button" class="mute-btn" aria-label="효과음 켜기/끄기">🔊</button>
       </div>
       <div class="timebar" id="timebar"><i id="time-fill"></i></div>
     </div>
     <div class="queue-head">
-      <span class="queue-title">🧑‍🤝‍🧑 손님 주문</span>
-      <span class="queue-sub">주문에 맞게 구워주세요!</span>
+      <span class="queue-title" data-i18n="queueTitle">🧑‍🤝‍🧑 손님 주문</span>
+      <span class="queue-sub" data-i18n="queueSub">주문에 맞게 구워주세요!</span>
     </div>
     <div id="customers" class="customers"></div>
     <div id="molds" class="molds"></div>
     <div class="palette" id="palette">
-      <button type="button" class="mat selected" data-mat="batter"><span class="m-emoji">🥣</span><span class="m-name">반죽</span><span class="m-price">빈 틀에 콕</span></button>
-      <button type="button" class="mat" data-mat="redbean"><span class="m-emoji">🫘</span><span class="m-name">팥</span><span class="m-price">1,000원</span></button>
-      <button type="button" class="mat" data-mat="custard"><span class="m-emoji">🍮</span><span class="m-name">슈크림</span><span class="m-price">1,200원</span></button>
-      <button type="button" class="mat" data-mat="pizza"><span class="m-emoji">🍕</span><span class="m-name">피자</span><span class="m-price">1,500원</span></button>
+      <button type="button" class="mat selected" data-mat="batter"><span class="m-emoji">🥣</span><span class="m-name" data-i18n="mat_batter">반죽</span><span class="m-price" data-i18n="batterSub">빈 틀에 콕</span></button>
+      <button type="button" class="mat" data-mat="redbean"><span class="m-emoji">🫘</span><span class="m-name" data-i18n="fill_redbean">팥</span><span class="m-price" data-price="1000">1,000원</span></button>
+      <button type="button" class="mat" data-mat="custard"><span class="m-emoji">🍮</span><span class="m-name" data-i18n="fill_custard">슈크림</span><span class="m-price" data-price="1200">1,200원</span></button>
+      <button type="button" class="mat" data-mat="pizza"><span class="m-emoji">🍕</span><span class="m-name" data-i18n="fill_pizza">피자</span><span class="m-price" data-price="1500">1,500원</span></button>
     </div>
   </section>
 
   <!-- ================= RESULT ================= -->
   <section id="screen-result" class="screen" aria-label="결과 화면">
+    <div class="lang-bar"><button type="button" class="btn-lang js-lang" aria-label="Language">🌐 한국어 ▾</button></div>
     <div class="result-head">
-      <div class="res-kicker">🔔 영업 종료!</div>
-      <h2>오늘의 영업 일지</h2>
+      <div class="res-kicker" data-i18n="resKicker">🔔 영업 종료!</div>
+      <h2 data-i18n="resTitle">오늘의 영업 일지</h2>
     </div>
     <div class="grade-card">
       <div class="grade-emoji" id="res-grade-emoji">👑</div>
@@ -452,12 +507,12 @@ button{font-family:inherit;}
       <div class="grade-desc" id="res-grade-desc"></div>
     </div>
     <div class="stats">
-      <div class="stat big"><span>오늘 매출</span><b id="res-money">0원</b></div>
-      <div class="stat"><span>판매 마리</span><b id="res-sold">0마리</b></div>
-      <div class="stat"><span>최고 콤보</span><b id="res-combo">0</b></div>
+      <div class="stat big"><span data-i18n="statMoney">오늘 매출</span><b id="res-money">0원</b></div>
+      <div class="stat"><span data-i18n="statSold">판매 마리</span><b id="res-sold">0마리</b></div>
+      <div class="stat"><span data-i18n="statCombo">최고 콤보</span><b id="res-combo">0</b></div>
     </div>
     <div class="fortune-card" id="fortune-card">
-      <div class="fortune-kicker">🔮 오늘의 붕어빵 먹방 운세</div>
+      <div class="fortune-kicker" data-i18n="fortuneKicker">🔮 오늘의 붕어빵 먹방 운세</div>
       <div class="fortune-top">
         <div class="fortune-fish static-fish js-fortune-fish" aria-hidden="true"></div>
         <div>
@@ -467,20 +522,31 @@ button{font-family:inherit;}
       </div>
       <p class="fortune-line" id="res-fortune-line"></p>
       <div class="fortune-tags">
-        <div class="ftag"><span>🍵 찰떡 궁합 겨울 간식</span><b id="res-fortune-snack"></b></div>
-        <div class="ftag"><span>🍀 행운 아이템</span><b id="res-fortune-item"></b></div>
+        <div class="ftag"><span data-i18n="ftagSnack">🍵 찰떡 궁합 겨울 간식</span><b id="res-fortune-snack"></b></div>
+        <div class="ftag"><span data-i18n="ftagItem">🍀 행운 아이템</span><b id="res-fortune-item"></b></div>
       </div>
     </div>
     <div class="result-bottom">
       <div class="card-thumb" id="card-thumb">카드 만드는 중…</div>
       <div class="result-actions">
-        <button id="btn-save" type="button" class="btn-primary">📸 영업 일지 카드 저장</button>
-        <button id="btn-share" type="button" class="btn-ghost">🔗 링크 복사·공유하기</button>
-        <button id="btn-again" type="button" class="btn-ghost">🔄 다시 영업하기</button>
+        <button id="btn-save" type="button" class="btn-primary" data-i18n="btnSave">📸 영업 일지 카드 저장</button>
+        <button id="btn-share" type="button" class="btn-ghost" data-i18n="btnShare">🔗 링크 복사·공유하기</button>
+        <button id="btn-again" type="button" class="btn-ghost" data-i18n="btnAgain">🔄 다시 영업하기</button>
       </div>
     </div>
-    <a class="threads-link" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener">🧵 @ohoraaus 스레드 구경하기</a>
+    <a class="threads-link" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener" data-i18n="threadsLink">🧵 @ohoraaus 스레드 구경하기</a>
   </section>
+
+  <div id="lang-modal" class="lang-modal" hidden>
+    <div class="lang-mask"></div>
+    <div class="lang-sheet" role="dialog" aria-modal="true" aria-label="Language">
+      <div class="lang-sheet-title" id="lang-sheet-title">🌐 언어 선택</div>
+      <button type="button" class="lang-opt" data-lang="ko"><span>한국어</span><small>Korean</small></button>
+      <button type="button" class="lang-opt" data-lang="en"><span>English</span><small>English</small></button>
+      <button type="button" class="lang-opt" data-lang="ja"><span>日本語</span><small>Japanese</small></button>
+      <button type="button" class="lang-opt" data-lang="zh"><span>繁體中文</span><small>Traditional Chinese</small></button>
+    </div>
+  </div>
 
   <div id="fx" aria-hidden="true"></div>
   <div id="toast" role="status" aria-live="polite"></div>
@@ -504,40 +570,298 @@ var COMBO_WINDOW = 7000;   // ms
 var SHARE_URL = 'https://ohoraaus.github.io/bungeoppang/';
 
 var FILLS = {
-  redbean: { key:'redbean', name:'팥', emoji:'🫘', color:'#7B2D26', price:1000 },
-  custard: { key:'custard', name:'슈크림', emoji:'🍮', color:'#F2C14E', price:1200 },
-  pizza:   { key:'pizza', name:'피자', emoji:'🍕', color:'#D9532B', price:1500 }
+  redbean: { key:'redbean', emoji:'🫘', color:'#7B2D26', price:1000 },
+  custard: { key:'custard', emoji:'🍮', color:'#F2C14E', price:1200 },
+  pizza:   { key:'pizza', emoji:'🍕', color:'#D9532B', price:1500 }
 };
 var ORDER_FILLS = ['redbean','custard','pizza'];
 var AVATARS = ['🧑‍🎓','👩','🧓','👦','👧','🧔','👵','🧑‍💼','👩‍🦰','🧑‍🦱','🧣','🧤'];
+var FORTUNE_EMOJI = { redbean:'🫘', custard:'🍮', pizza:'🍕', allrounder:'🌈', none:'🥟' };
+var GRADE_EMOJI = { legend:'👑', hot:'🔥', cozy:'🐟', rookie:'💨' };
 
-var FORTUNES = {
-  redbean: {
-    key:'redbean', emoji:'🫘', title:'팥 심쿵 대박 운세', accent:'#7B2D26',
-    line:'오늘은 팥처럼 꾹꾹 눌러 담은 복이 터지는 날! 묵묵히 참아온 일에 달콤한 보상이 찾아와요 🍀',
-    snack:'따끈한 단팥죽 한 그릇', item:'빨간 목도리 🧣'
+/* ================= i18n ================= */
+var I18N = {
+  ko: {
+    htmlLang:'ko', native:'한국어', short:'KO', docTitle:'🐟 붕어빵 굽기 타이쿤',
+    defaultOwner:'붕어빵 사장님',
+    kicker:'🔥 45초 스피드 영업', title1:'붕어빵 굽기', title2:'타이쿤',
+    subtitle:'뜨끈한 겨울 포장마차, 오늘의 사장님은 바로 나!',
+    ownerLabel:'👩‍🍳 사장님 이름', ownerPlaceholder:"미입력 시 '붕어빵 사장님'",
+    how1t:'반죽 붓기', how1d:'재료를 고르고 빈 틀을 콕!',
+    how2t:'앙금 넣기', how2d:'팥·슈크림·피자로 손님 주문 맞추기',
+    how3t:'뒤집고 꺼내기', how3d:'노릇노릇해질 때 탭! 탄 건 탭해서 버리기',
+    startBtn:'영업 시작하기 🔥', threadsLink:'🧵 @ohoraaus 스레드 구경하기',
+    secUnit:'초', comboUnit:'콤보',
+    queueTitle:'🧑‍🤝‍🧑 손님 주문', queueSub:'주문에 맞게 구워주세요!',
+    fill_redbean:'팥', fill_custard:'슈크림', fill_pizza:'피자',
+    mat_batter:'반죽', batterSub:'빈 틀에 콕',
+    moldEmpty:'빈 틀',
+    hintBatter:'앙금 넣기', hintSide1:'앞면 굽는 중…', hintSide1Gold:'지금 뒤집기! 🔄',
+    hintSide2:'뒷면 굽는 중…', hintSide2Gold:'지금 꺼내기! 🐟', hintBurnt:'탭해서 버리기',
+    toastNeedFill:'앙금을 골라서 넣어주세요! 🫘 🍮 🍕',
+    toastEarly:'아직 덜 익었어요! {n}초만 더…',
+    toastBurnt:'앗, 탐났어요! 💀 탭해서 버려요',
+    toastNoOrder:'지금은 {name} 주문이 없어요 🥺',
+    floatBurnt:'💀 탐!', floatTossed:'🗑️ 버렸다!', floatThanks:'감사합니다! 💛', floatYummy:'맛있어! 😋',
+    floatCombo:'🔥 {n}콤보 +{bonus}',
+    grade_legend:{ title:'전설의 포장마차 CEO', desc:'오늘 동네 붕어빵계를 평정했어요!' },
+    grade_hot:{ title:'줄 서는 붕세권 맛집', desc:'손님이 줄을 서네요. 내일도 대박 예감!' },
+    grade_cozy:{ title:'정겨운 동네 붕어빵집', desc:'따뜻한 온기가 동네에 퍼졌어요.' },
+    grade_rookie:{ title:'숯검댕이 견습생', desc:'다음엔 더 노릇노릇하게 구워봐요!' },
+    resKicker:'🔔 영업 종료!', resTitle:'오늘의 영업 일지',
+    statMoney:'오늘 매출', statSold:'판매 마리', statCombo:'최고 콤보',
+    fortuneKicker:'🔮 오늘의 붕어빵 먹방 운세',
+    ftagSnack:'🍵 찰떡 궁합 겨울 간식', ftagItem:'🍀 행운 아이템',
+    fortune_mix:'오늘 판매', mixSep:': ', mixJoin:' · ',
+    fortune_mixNone:'오늘은 아직 붕어빵을 못 팔았어요 🥺',
+    fortunes:{
+      redbean:{ title:'팥 심쿵 대박 운세', line:'오늘은 팥처럼 꾹꾹 눌러 담은 복이 터지는 날! 묵묵히 참아온 일에 달콤한 보상이 찾아와요 🍀', snack:'따끈한 단팥죽 한 그릇', item:'빨간 목도리 🧣' },
+      custard:{ title:'슈크림 달콤 행운 운세', line:'부드러움이 마음을 녹이는 날! 한 박자 쉬어가면 예상 못 한 귀여운 인연이 스르륵 녹아들어요 ✨', snack:'꿀 고구마 라떼', item:'노란 털장갑 🧤' },
+      pizza:{ title:'피자 파워 열정 운세', line:'지글지글 열정이 활활! 망설였던 일에 과감히 도전하면 오늘의 주인공은 바로 당신이에요 🔥', snack:'치즈 핫도그', item:'주황색 비니 🧢' },
+      allrounder:{ title:'올라운더 미식가 운세', line:'무엇이든 골고루 즐기는 팔방미인! 오늘은 어디서든 분위기 메이커가 되어 사랑받는 날이에요 💖', snack:'모둠 붕어빵 한 봉지 (역시 골고루!)', item:'무지개 스티커 🌈' },
+      none:{ title:'예비 붕집사 운세', line:'첫 붕어빵은 아껴둔 행운! 오늘은 배우는 날, 내일 대박을 위해 복을 저축했어요. 다음엔 꼭 노릇노릇 성공! 🍀', snack:'호빵 하나로 몸 녹이기', item:'붕어빵 모양 열쇠고리 🗝️' }
+    },
+    btnSave:'📸 영업 일지 카드 저장', btnShare:'🔗 링크 복사·공유하기', btnAgain:'🔄 다시 영업하기',
+    cardMaking:'카드 만드는 중…', previewFail:'미리보기를 만들지 못했어요',
+    savedToast:'영업 일지 카드가 저장됐어요! 📸', copiedToast:'링크가 복사됐어요! 📋', sharedToast:'공유 완료! 💌',
+    linkPrefix:'링크: ', saveFail:'카드 저장에 실패했어요 😢',
+    shareTitle:'🐟 붕어빵 굽기 타이쿤',
+    shareText:'오늘 붕어빵 {sold} 팔아서 {money} 벌었다! 🐟 {grade}\n🔮 오늘의 붕어빵 먹방 운세: {fortune}',
+    cardHeader:'🐟 붕어빵 굽기 타이쿤 · 영업 일지',
+    cardRevenue:'오늘 매출', cardSoldL:'판매 마리', cardComboL:'최고 콤보', cardMixL:'메뉴 구성',
+    cardSold:'{n}마리',
+    cardSnackL:'🍵 찰떡 궁합 겨울 간식', cardItemL:'🍀 행운 아이템',
+    cardMix:'오늘 판매 · {mix}',
+    cardThanks:'오늘도 수고했어요, {owner}!',
+    cardFooter:'🐟 붕어빵 굽기 타이쿤 · threads @ohoraaus · ohoraaus.github.io/bungeoppang',
+    filePrefix:'붕어빵_영업일지_',
+    muteOff:'효과음 끄기', muteOn:'효과음 켜기',
+    langTitle:'🌐 언어 선택'
   },
-  custard: {
-    key:'custard', emoji:'🍮', title:'슈크림 달콤 행운 운세', accent:'#B9781E',
-    line:'부드러움이 마음을 녹이는 날! 한 박자 쉬어가면 예상 못 한 귀여운 인연이 스르륵 녹아들어요 ✨',
-    snack:'꿀 고구마 라떼', item:'노란 털장갑 🧤'
+  en: {
+    htmlLang:'en', native:'English', short:'EN', docTitle:'🐟 Bungeoppang Tycoon',
+    defaultOwner:'Bungeoppang Boss',
+    kicker:'🔥 45-Second Speed Shift', title1:'Bungeoppang', title2:'Tycoon',
+    subtitle:'A warm winter street stall — today’s boss is you!',
+    ownerLabel:'👩‍🍳 Boss Name', ownerPlaceholder:"Blank = 'Bungeoppang Boss'",
+    how1t:'Pour Batter', how1d:'Pick a filling and tap an empty mold!',
+    how2t:'Add Filling', how2d:'Match orders: red bean, custard or pizza',
+    how3t:'Flip & Take Out', how3d:'Tap when golden! Tap burnt ones to toss',
+    startBtn:'Start Selling 🔥', threadsLink:'🧵 Visit @ohoraaus on Threads',
+    secUnit:'s', comboUnit:' combo',
+    queueTitle:'🧑‍🤝‍🧑 Orders', queueSub:'Bake to match the order!',
+    fill_redbean:'Red Bean', fill_custard:'Custard', fill_pizza:'Pizza',
+    mat_batter:'Batter', batterSub:'Empty mold',
+    moldEmpty:'Empty',
+    hintBatter:'Add filling', hintSide1:'Baking front…', hintSide1Gold:'Flip now! 🔄',
+    hintSide2:'Baking back…', hintSide2Gold:'Take out now! 🐟', hintBurnt:'Tap to toss',
+    toastNeedFill:'Pick a filling first! 🫘 🍮 🍕',
+    toastEarly:'Not golden yet! {n}s more…',
+    toastBurnt:'Oops, burnt! 💀 Tap to toss it',
+    toastNoOrder:'No one ordered {name} right now 🥺',
+    floatBurnt:'💀 Burnt!', floatTossed:'🗑️ Tossed!', floatThanks:'Thank you! 💛', floatYummy:'Yummy! 😋',
+    floatCombo:'🔥 {n} combo +{bonus}',
+    grade_legend:{ title:'Legendary Street-Stall CEO', desc:'You ruled the neighborhood bungeoppang scene today!' },
+    grade_hot:{ title:'Line-Out-the-Door Hot Spot', desc:'Customers are lining up. Tomorrow will be huge too!' },
+    grade_cozy:{ title:'Cozy Neighborhood Fish-Bread Shop', desc:'Warm vibes spread through the neighborhood.' },
+    grade_rookie:{ title:'Sooty Apprentice', desc:'Let’s bake them more golden next time!' },
+    resKicker:'🔔 Shift over!', resTitle:"Today's Sales Journal",
+    statMoney:"Today's Sales", statSold:'Fish Sold', statCombo:'Best Combo',
+    fortuneKicker:"🔮 Today's Bungeoppang Mukbang Fortune",
+    ftagSnack:'🍵 Perfect Winter Snack', ftagItem:'🍀 Lucky Item',
+    fortune_mix:'Sold today', mixSep:': ', mixJoin:' · ',
+    fortune_mixNone:'No bungeoppang sold yet today 🥺',
+    fortunes:{
+      redbean:{ title:'Red Bean Heart-Flutter Jackpot', line:'Today, blessings packed tight like sweet red bean are bursting out! A sweet reward is coming for all the quiet patience you’ve kept 🍀', snack:'A warm bowl of red bean porridge', item:'Red scarf 🧣' },
+      custard:{ title:'Custard Sweet-Luck Fortune', line:'A day when softness melts hearts! Take one gentle pause and a cute unexpected connection will melt right in ✨', snack:'Honey sweet-potato latte', item:'Yellow mittens 🧤' },
+      pizza:{ title:'Pizza Power Passion Fortune', line:'Sizzling passion is blazing! Take a bold leap at what you’ve been hesitating over — today’s star is you 🔥', snack:'Cheesy hot dog', item:'Orange beanie 🧢' },
+      allrounder:{ title:'All-Rounder Foodie Fortune', line:'You enjoy a bit of everything — a true all-rounder! Today you’ll be the mood-maker everyone adores, wherever you go 💖', snack:'A mixed bag of bungeoppang (of course!)', item:'Rainbow stickers 🌈' },
+      none:{ title:'Apprentice Fish-Bread Keeper', line:'Your first bungeoppang is luck saved up! Today was a day to learn — you banked fortune for tomorrow’s jackpot. Next time, golden success! 🍀', snack:'Warm up with a steamed bun', item:'Fish-shaped keyring 🗝️' }
+    },
+    btnSave:'📸 Save Journal Card', btnShare:'🔗 Copy · Share Link', btnAgain:'🔄 Open Again',
+    cardMaking:'Making card…', previewFail:"Couldn't build preview",
+    savedToast:'Daily journal card saved! 📸', copiedToast:'Link copied! 📋', sharedToast:'Shared! 💌',
+    linkPrefix:'Link: ', saveFail:"Couldn't save the card 😢",
+    shareTitle:'🐟 Bungeoppang Tycoon',
+    shareText:'Today I sold {sold} bungeoppang and made {money}! 🐟 {grade}\n🔮 Today\'s Mukbang Fortune: {fortune}',
+    cardHeader:'🐟 Bungeoppang Tycoon · Sales Journal',
+    cardRevenue:"Today's Sales", cardSoldL:'Fish Sold', cardComboL:'Best Combo', cardMixL:'Menu Mix',
+    cardSold:'{n} fish',
+    cardSnackL:'🍵 Perfect Winter Snack', cardItemL:'🍀 Lucky Item',
+    cardMix:'Sold today · {mix}',
+    cardThanks:'Great work today, {owner}!',
+    cardFooter:'🐟 Bungeoppang Tycoon · threads @ohoraaus · ohoraaus.github.io/bungeoppang',
+    filePrefix:'bungeoppang_journal_',
+    muteOff:'Mute sound', muteOn:'Unmute sound',
+    langTitle:'🌐 Choose Language'
   },
-  pizza: {
-    key:'pizza', emoji:'🍕', title:'피자 파워 열정 운세', accent:'#C0392B',
-    line:'지글지글 열정이 활활! 망설였던 일에 과감히 도전하면 오늘의 주인공은 바로 당신이에요 🔥',
-    snack:'치즈 핫도그', item:'주황색 비니 🧢'
+  ja: {
+    htmlLang:'ja', native:'日本語', short:'JA', docTitle:'🐟 たい焼きタイクーン',
+    defaultOwner:'たい焼き店長',
+    kicker:'🔥 45秒スピード営業', title1:'たい焼き', title2:'タイクーン',
+    subtitle:'あつあつの冬の屋台、今日の店長はあなた！',
+    ownerLabel:'👩‍🍳 店長の名前', ownerPlaceholder:'未入力なら「たい焼き店長」',
+    how1t:'生地を流す', how1d:'具を選んで空の型をタップ！',
+    how2t:'あんを入れる', how2d:'あんこ・カスタード・ピザで注文に合わせよう',
+    how3t:'返して取り出す', how3d:'こんがりしたらタップ！焦げたらタップして捨てる',
+    startBtn:'営業スタート 🔥', threadsLink:'🧵 @ohoraausのThreadsを見る',
+    secUnit:'秒', comboUnit:'コンボ',
+    queueTitle:'🧑‍🤝‍🧑 お客さんの注文', queueSub:'注文どおりに焼いてね！',
+    fill_redbean:'あんこ', fill_custard:'カスタード', fill_pizza:'ピザ',
+    mat_batter:'生地', batterSub:'空の型へ',
+    moldEmpty:'空き型',
+    hintBatter:'あんを入れよう', hintSide1:'表を焼き中…', hintSide1Gold:'今ひっくり返す！🔄',
+    hintSide2:'裏を焼き中…', hintSide2Gold:'今取り出す！🐟', hintBurnt:'タップして捨てる',
+    toastNeedFill:'先に具を選んでね！🫘 🍮 🍕',
+    toastEarly:'まだ早い！あと{n}秒…',
+    toastBurnt:'あちゃー、焦げた！💀 タップして捨てよう',
+    toastNoOrder:'今は{name}の注文がないよ 🥺',
+    floatBurnt:'💀 焦げ！', floatTossed:'🗑️ ポイ！', floatThanks:'ありがとう！💛', floatYummy:'おいしい！😋',
+    floatCombo:'🔥 {n}コンボ +{bonus}',
+    grade_legend:{ title:'伝説の屋台CEO', desc:'今日の街のたい焼き界を完全に制覇！' },
+    grade_hot:{ title:'行列ができる人気店', desc:'お客さんが行列中。明日も大当たりの予感！' },
+    grade_cozy:{ title:'ほのぼの地元のたい焼き屋さん', desc:'あったかい空気が街に広がりました。' },
+    grade_rookie:{ title:'すすまみれの見習い', desc:'次はもっとこんがり焼いてみよう！' },
+    resKicker:'🔔 営業終了！', resTitle:'今日の営業日誌',
+    statMoney:'本日の売上', statSold:'販売数', statCombo:'最高コンボ',
+    fortuneKicker:'🔮 今日のたい焼きもぐもぐ占い',
+    ftagSnack:'🍵 相性ぴったり冬のおやつ', ftagItem:'🍀 ラッキーアイテム',
+    fortune_mix:'本日の販売', mixSep:'：', mixJoin:'・',
+    fortune_mixNone:'今日はまだたい焼きを売れなかった… 🥺',
+    fortunes:{
+      redbean:{ title:'あんこ ときめき大当たり運', line:'今日はあんこのようにぎゅっと詰め込んだ福がはじける日！黙々とがんばってきたことに甘いご褒美が届きます 🍀', snack:'あつあつのおしるこ一杯', item:'赤いマフラー 🧣' },
+      custard:{ title:'カスタード とろける幸運', line:'やわらかさが心を溶かす日！ひと呼吸おくと、思いがけない素敵なご縁がとろ〜り溶け込みます ✨', snack:'はちみつ焼き芋ラテ', item:'黄色いミトン 🧤' },
+      pizza:{ title:'ピザ パワフル情熱運', line:'ジュージュー情熱全開！迷っていたことに思い切って挑戦すれば、今日の主役はあなたです 🔥', snack:'チーズホットドッグ', item:'オレンジのニット帽 🧢' },
+      allrounder:{ title:'オールラウンダーグルメ占い', line:'なんでもバランスよく楽しむ万能さん！今日はどこでもムードメーカーになってみんなに愛される日 💖', snack:'詰め合わせたい焼き一袋（やっぱり全部！）', item:'レインボーステッカー 🌈' },
+      none:{ title:'たい焼き見習いの運勢', line:'最初のたい焼きは取っておいた幸運！今日は学びの日、明日の大当たりのために福を貯金しました。次はきっとこんがり成功！🍀', snack:'ふかふか肉まんで体を温める', item:'たい焼き型キーホルダー 🗝️' }
+    },
+    btnSave:'📸 営業日誌カードを保存', btnShare:'🔗 リンクをコピー・シェア', btnAgain:'🔄 もう一度営業',
+    cardMaking:'カード作成中…', previewFail:'プレビューを作れませんでした',
+    savedToast:'営業日誌カードを保存しました！📸', copiedToast:'リンクをコピーしました！📋', sharedToast:'シェア完了！💌',
+    linkPrefix:'リンク：', saveFail:'カードを保存できませんでした 😢',
+    shareTitle:'🐟 たい焼きタイクーン',
+    shareText:'今日たい焼きを{sold}売って{money}稼いだ！🐟 {grade}\n🔮 今日のもぐもぐ占い：{fortune}',
+    cardHeader:'🐟 たい焼きタイクーン・営業日誌',
+    cardRevenue:'本日の売上', cardSoldL:'販売数', cardComboL:'最高コンボ', cardMixL:'メニュー構成',
+    cardSold:'{n}匹',
+    cardSnackL:'🍵 相性ぴったり冬のおやつ', cardItemL:'🍀 ラッキーアイテム',
+    cardMix:'本日の販売 · {mix}',
+    cardThanks:'今日もおつかれさま、{owner}！',
+    cardFooter:'🐟 たい焼きタイクーン · threads @ohoraaus · ohoraaus.github.io/bungeoppang',
+    filePrefix:'bungeoppang_journal_',
+    muteOff:'音を消す', muteOn:'音を出す',
+    langTitle:'🌐 言語を選択'
   },
-  allrounder: {
-    key:'allrounder', emoji:'🌈', title:'올라운더 미식가 운세', accent:'#B9521E',
-    line:'무엇이든 골고루 즐기는 팔방미인! 오늘은 어디서든 분위기 메이커가 되어 사랑받는 날이에요 💖',
-    snack:'모둠 붕어빵 한 봉지 (역시 골고루!)', item:'무지개 스티커 🌈'
-  },
-  none: {
-    key:'none', emoji:'🥟', title:'예비 붕집사 운세', accent:'#8a5a33',
-    line:'첫 붕어빵은 아껴둔 행운! 오늘은 배우는 날, 내일 대박을 위해 복을 저축했어요. 다음엔 꼭 노릇노릇 성공! 🍀',
-    snack:'호빵 하나로 몸 녹이기', item:'붕어빵 모양 열쇠고리 🗝️'
+  zh: {
+    htmlLang:'zh-Hant', native:'繁體中文', short:'繁中', docTitle:'🐟 鯛魚燒大亨',
+    defaultOwner:'鯛魚燒老闆',
+    kicker:'🔥 45秒極速營業', title1:'鯛魚燒', title2:'大亨',
+    subtitle:'暖呼呼的冬季攤車，今天的老闆就是你！',
+    ownerLabel:'👩‍🍳 老闆的名字', ownerPlaceholder:'未填寫則為「鯛魚燒老闆」',
+    how1t:'倒入麵糊', how1d:'選好餡料，點一下空模具！',
+    how2t:'放入餡料', how2d:'用紅豆、卡士達、披薩對應客人訂單',
+    how3t:'翻面再起鍋', how3d:'烤到金黃時點一下！烤焦的點一下丟掉',
+    startBtn:'開始營業 🔥', threadsLink:'🧵 逛逛 @ohoraaus 的 Threads',
+    secUnit:'秒', comboUnit:'連擊',
+    queueTitle:'🧑‍🤝‍🧑 客人訂單', queueSub:'照訂單烤就對啦！',
+    fill_redbean:'紅豆', fill_custard:'卡士達', fill_pizza:'披薩',
+    mat_batter:'麵糊', batterSub:'點空模具',
+    moldEmpty:'空模',
+    hintBatter:'放餡料', hintSide1:'烤正面中…', hintSide1Gold:'現在翻面！🔄',
+    hintSide2:'烤背面中…', hintSide2Gold:'現在起鍋！🐟', hintBurnt:'點一下丟掉',
+    toastNeedFill:'先選餡料喔！🫘 🍮 🍕',
+    toastEarly:'還沒熟！再等{n}秒…',
+    toastBurnt:'哎呀烤焦了！💀 點一下丟掉',
+    toastNoOrder:'現在沒有人點{name} 🥺',
+    floatBurnt:'💀 焦了！', floatTossed:'🗑️ 丟掉了！', floatThanks:'謝謝！💛', floatYummy:'好吃！😋',
+    floatCombo:'🔥 {n}連擊 +{bonus}',
+    grade_legend:{ title:'傳說中的攤車CEO', desc:'今天稱霸了整個街區的鯛魚燒界！' },
+    grade_hot:{ title:'排隊名店', desc:'客人排起隊來了，明天也會大賣！' },
+    grade_cozy:{ title:'溫馨街坊鯛魚燒店', desc:'溫暖的香氣傳遍了整個街區。' },
+    grade_rookie:{ title:'炭灰小學徒', desc:'下次烤得更金黃一點吧！' },
+    resKicker:'🔔 營業結束！', resTitle:'今日營業日誌',
+    statMoney:'今日營業額', statSold:'賣出數量', statCombo:'最高連擊',
+    fortuneKicker:'🔮 今日鯛魚燒美食運勢',
+    ftagSnack:'🍵 絕配冬季點心', ftagItem:'🍀 幸運小物',
+    fortune_mix:'今日售出', mixSep:'：', mixJoin:'・',
+    fortune_mixNone:'今天還沒賣出鯛魚燒 🥺',
+    fortunes:{
+      redbean:{ title:'紅豆 心動大獎運勢', line:'今天就像紅豆一樣，把滿滿的福氣緊緊包住，就要爆發啦！默默堅持的事會收到甜甜的回報 🍀', snack:'一碗熱呼呼的紅豆湯圓', item:'紅色圍巾 🧣' },
+      custard:{ title:'卡士達 甜心好運勢', line:'柔軟的心能融化一切！稍微放慢一拍，意想不到的可愛緣分就會悄悄融進你心裡 ✨', snack:'蜂蜜地瓜拿鐵', item:'黃色毛線手套 🧤' },
+      pizza:{ title:'披薩 滿滿熱情運勢', line:'熱情滋滋作響、火力全開！勇敢嘗試一直猶豫的事，今天的主角就是你 🔥', snack:'起司熱狗', item:'橘色毛帽 🧢' },
+      allrounder:{ title:'全能吃貨運勢', line:'什麼都想嚐一點、樣樣都行的全能吃貨！今天不管到哪裡都會成為氣氛製造機，被大家喜愛 💖', snack:'綜合鯛魚燒一袋（當然要全都吃！）', item:'彩虹貼紙 🌈' },
+      none:{ title:'見習鯛魚燒師傅運勢', line:'第一條鯛魚燒是把好運先存起來！今天是學習日，為明天的大獎存了滿滿福氣。下次一定烤得金黃金黃！🍀', snack:'吃顆熱包子暖暖身', item:'鯛魚燒造型鑰匙圈 🗝️' }
+    },
+    btnSave:'📸 儲存營業日誌卡片', btnShare:'🔗 複製並分享連結', btnAgain:'🔄 再營業一次',
+    cardMaking:'卡片製作中…', previewFail:'無法製作預覽',
+    savedToast:'營業日誌卡片已儲存！📸', copiedToast:'已複製連結！📋', sharedToast:'分享完成！💌',
+    linkPrefix:'連結：', saveFail:'卡片儲存失敗 😢',
+    shareTitle:'🐟 鯛魚燒大亨',
+    shareText:'今天賣了{sold}鯛魚燒，賺了{money}！🐟 {grade}\n🔮 今日美食運勢：{fortune}',
+    cardHeader:'🐟 鯛魚燒大亨・營業日誌',
+    cardRevenue:'今日營業額', cardSoldL:'賣出數量', cardComboL:'最高連擊', cardMixL:'口味組成',
+    cardSold:'{n}隻',
+    cardSnackL:'🍵 絕配冬季點心', cardItemL:'🍀 幸運小物',
+    cardMix:'今日售出 · {mix}',
+    cardThanks:'今天也辛苦了，{owner}！',
+    cardFooter:'🐟 鯛魚燒大亨 · threads @ohoraaus · ohoraaus.github.io/bungeoppang',
+    filePrefix:'bungeoppang_journal_',
+    muteOff:'關閉音效', muteOn:'開啟音效',
+    langTitle:'🌐 選擇語言'
   }
 };
+
+function detectLang(){
+  var saved = null;
+  try { saved = localStorage.getItem('bp_lang'); } catch(e){}
+  if (saved && I18N[saved]) return saved;
+  var nav = String(navigator.language || 'ko').toLowerCase();
+  if (nav.indexOf('ko') === 0) return 'ko';
+  if (nav.indexOf('ja') === 0) return 'ja';
+  if (nav.indexOf('zh') === 0) return 'zh';
+  if (nav.indexOf('en') === 0) return 'en';
+  return 'ko';
+}
+var curLang = 'ko';
+var L = I18N.ko;
+
+function fmtMoney(n, lang){
+  var s = Number(n).toLocaleString('en-US');
+  if (lang === 'ko' || !lang) return s + '원';
+  return '₩' + s;
+}
+function fmtSold(n, lang){
+  if (lang === 'en') return n + ' fish';
+  if (lang === 'ja') return n + '匹';
+  if (lang === 'zh') return n + '隻';
+  return n + '마리';
+}
+function fmtDateLabel(d, lang){
+  var wdKo = ['일','월','화','수','목','금','토'];
+  var wdEn = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var wdJa = ['日','月','火','水','木','金','土'];
+  var mEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  if (lang === 'en') return mEn[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() + ' (' + wdEn[d.getDay()] + ')';
+  if (lang === 'ja' || lang === 'zh') return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + wdJa[d.getDay()] + '）';
+  return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + wdKo[d.getDay()] + ')';
+}
+function fmtHonorific(owner, lang){
+  var o = (owner || '').trim();
+  if (lang === 'ko') return /사장님$/.test(o) ? o : o + ' 사장님';
+  if (lang === 'ja') return /(さん|店長)$/.test(o) ? o : o + 'さん';
+  return o;
+}
+function fillName(key){ return L['fill_' + key]; }
+function mixText(counts){
+  return FILLS.redbean.emoji + ' ' + fillName('redbean') + ' ' + counts.redbean + L.mixJoin
+    + FILLS.custard.emoji + ' ' + fillName('custard') + ' ' + counts.custard + L.mixJoin
+    + FILLS.pizza.emoji + ' ' + fillName('pizza') + ' ' + counts.pizza;
+}
+function tpl(str, vars){
+  var out = str;
+  for (var k in vars) { if (Object.prototype.hasOwnProperty.call(vars, k)) out = out.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]); }
+  return out;
+}
 
 /* ================= fish svg paths ================= */
 var P_TAIL   = 'M56 66 C40 57 24 40 8 26 C12 46 12 86 8 106 C24 92 40 75 56 66 Z';
@@ -550,7 +874,7 @@ var P_GILL   = 'M154 40 C146 54 146 80 156 94';
 var P_MOUTH  = 'M196 76 q9 5 3 13';
 var P_BMOUTH = 'M195 80 q6 4 9 -1';
 var P_EYE_OK = 'M168 58 q7.5 -10 15 0';
-var P_SCALES = 'M92 54 q8 6 0 13 M108 48 q8 6 0 13 M124 46 q8 6 0 13 M100 72 q8 6 0 13 M116 68 q8 6 0 13 M132 66 q8 6 0 13';
+var P_SCALES = 'M92 54 q8 6 0 13 M102 60 q8 6 0 13 M112 64 q8 6 0 13 M98 80 q8 6 0 13 M112 84 q8 6 0 13';
 
 function fishSVG(){
   return '<svg class="fish" viewBox="0 0 220 132" aria-hidden="true">'
@@ -589,6 +913,7 @@ function $(sel){ return document.querySelector(sel); }
 var app = $('#app');
 var fx = $('#fx');
 var toastEl = $('#toast');
+var langModal = $('#lang-modal');
 var screens = {
   start: $('#screen-start'),
   game: $('#screen-game'),
@@ -700,7 +1025,7 @@ var sfx = {
 
 function refreshMuteBtn(){
   btnMute.textContent = muted ? '🔇' : '🔊';
-  btnMute.setAttribute('aria-label', muted ? '효과음 켜기' : '효과음 끄기');
+  btnMute.setAttribute('aria-label', muted ? L.muteOn : L.muteOff);
   if (master) master.gain.value = muted ? 0 : 0.9;
 }
 btnMute.addEventListener('click', function(){
@@ -710,7 +1035,62 @@ btnMute.addEventListener('click', function(){
   refreshMuteBtn();
   if (!muted) sfx.select();
 });
-refreshMuteBtn();
+
+/* ================= language UI ================= */
+function updateModalActive(){
+  var opts = langModal.querySelectorAll('.lang-opt');
+  for (var i = 0; i < opts.length; i++) opts[i].classList.toggle('active', opts[i].dataset.lang === curLang);
+}
+function openLangModal(){ updateModalActive(); langModal.hidden = false; }
+function closeLangModal(){ langModal.hidden = true; }
+(function(){
+  var btns = document.querySelectorAll('.btn-lang');
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', openLangModal);
+  langModal.addEventListener('click', function(e){
+    if (e.target === langModal || (e.target.classList && e.target.classList.contains('lang-mask'))) closeLangModal();
+  });
+  var opts = langModal.querySelectorAll('.lang-opt');
+  for (var j = 0; j < opts.length; j++) {
+    (function(btn){
+      btn.addEventListener('click', function(){
+        applyLanguage(btn.dataset.lang, true);
+        closeLangModal();
+      });
+    })(opts[j]);
+  }
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !langModal.hidden) closeLangModal(); });
+})();
+
+function applyLanguage(lang, save){
+  if (!I18N[lang]) lang = 'ko';
+  curLang = lang; L = I18N[lang];
+  document.documentElement.lang = L.htmlLang;
+  document.title = L.docTitle;
+  var nodes = document.querySelectorAll('[data-i18n]');
+  for (var i = 0; i < nodes.length; i++) {
+    var key = nodes[i].getAttribute('data-i18n');
+    if (L[key] != null) nodes[i].textContent = L[key];
+  }
+  nameInput.placeholder = L.ownerPlaceholder;
+  var prices = document.querySelectorAll('[data-price]');
+  for (var j = 0; j < prices.length; j++) prices[j].textContent = fmtMoney(parseInt(prices[j].getAttribute('data-price'), 10), curLang);
+  var btns = document.querySelectorAll('.btn-lang');
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].textContent = btns[k].classList.contains('lang-hud') ? ('🌐 ' + L.short) : ('🌐 ' + L.native + ' ▾');
+  }
+  var lt = $('#lang-sheet-title'); if (lt) lt.textContent = L.langTitle;
+  if (save) { try { localStorage.setItem('bp_lang', lang); } catch(e){} }
+  refreshMuteBtn();
+  updateModalActive();
+  if (screenName === 'game') {
+    updateHUD();
+    renderCustomers();
+    for (var s = 0; s < slots.length; s++) { if (slots[s]) { slots[s].lastHint = null; renderSlot(s); } }
+  } else if (screenName === 'result' && result) {
+    fillResultUI();
+    ensureFonts().then(function(){ refreshCardPreview(); });
+  }
+}
 
 /* ================= state ================= */
 var screenName = 'start';
@@ -788,7 +1168,7 @@ function buildMolds(){
     btn.className = 'mold';
     btn.dataset.slot = String(i);
     btn.dataset.state = 'empty';
-    btn.setAttribute('aria-label', (i + 1) + '번 붕어빵 틀');
+    btn.setAttribute('aria-label', (i + 1));
     btn.innerHTML =
       '<div class="mold-rim">'
       + fishSVG()
@@ -796,7 +1176,7 @@ function buildMolds(){
       + '<span class="burnt-skull" aria-hidden="true">💀</span>'
       + '<div class="gauge"><span class="g-gold"></span><span class="g-danger"></span><i class="g-fill"></i></div>'
       + '<span class="slot-hint"></span>'
-      + '<span class="empty-mark"><b>＋</b>빈 틀</span>'
+      + '<span class="empty-mark"><b>＋</b><span data-i18n="moldEmpty">' + L.moldEmpty + '</span></span>'
       + '</div>';
     (function(idx){
       btn.addEventListener('click', function(){ onSlotTap(idx); });
@@ -804,13 +1184,17 @@ function buildMolds(){
     moldsEl.appendChild(btn);
     moldEls.push(btn);
     slots.push({
-      state:'empty', fill:null, t0:0, lockUntil:0, lastGolden:false, lastHint:'',
+      state:'empty', fill:null, t0:0, lockUntil:0, lastGolden:false, lastHint:null,
       gFill: btn.querySelector('.g-fill'),
       hintEl: btn.querySelector('.slot-hint'),
       chipEmoji: btn.querySelector('.fill-chip em'),
       chipName: btn.querySelector('.fill-chip b')
     });
   }
+}
+function refreshMoldLabels(){
+  var marks = moldsEl.querySelectorAll('.empty-mark span');
+  for (var i = 0; i < marks.length; i++) marks[i].textContent = L.moldEmpty;
 }
 
 /* ================= colors ================= */
@@ -858,20 +1242,20 @@ function renderSlot(i){
   if (f) {
     m.style.setProperty('--fill', f.color);
     s.chipEmoji.textContent = f.emoji;
-    s.chipName.textContent = f.name;
+    s.chipName.textContent = fillName(s.fill);
   }
   s.lastGolden = false;
   m.classList.remove('golden');
   if (s.state === 'batter') {
     applyColors(m, COL.raw);
-    setHint(i, '앙금 넣기');
+    setHint(i, L.hintBatter);
   } else if (s.state === 'side1' || s.state === 'side2') {
     applyColors(m, COL.raw);
     s.gFill.style.width = '0%';
-    setHint(i, s.state === 'side1' ? '앞면 굽는 중…' : '뒷면 굽는 중…');
+    setHint(i, s.state === 'side1' ? L.hintSide1 : L.hintSide2);
   } else if (s.state === 'burnt') {
     applyColors(m, COL.burnt);
-    setHint(i, '탭해서 버리기');
+    setHint(i, L.hintBurnt);
   } else {
     setHint(i, '');
   }
@@ -900,7 +1284,7 @@ function customerHTML(c){
   return '<div class="' + cls + '" data-cid="' + c.id + '">'
     + '<div class="cust-ava">' + c.ava + '</div>'
     + '<div class="cust-bubble"><span class="cust-emoji">' + f.emoji + '</span>'
-    + '<span class="cust-name">' + f.name + '</span>'
+    + '<span class="cust-name">' + fillName(c.fill) + '</span>'
     + '<span class="cust-qty">×' + c.remaining + '</span></div>'
     + '</div>';
 }
@@ -913,7 +1297,7 @@ function renderCustomers(){
 
 /* ================= HUD ================= */
 function updateHUD(){
-  moneyEl.textContent = money.toLocaleString('ko-KR');
+  moneyEl.textContent = fmtMoney(money, curLang);
   comboEl.textContent = String(combo);
   comboPill.classList.toggle('hot', combo >= 2);
 }
@@ -968,8 +1352,8 @@ function burnSlot(i){
   screens.game.classList.add('shake');
   setTimeout(function(){ screens.game.classList.remove('shake'); }, 320);
   renderSlot(i);
-  floatText(m, '💀 탐!', 'bad');
-  toast('앗, 탐났어요! 💀 탭해서 버려요');
+  floatText(m, L.floatBurnt, 'bad');
+  toast(L.toastBurnt);
 }
 
 function discardSlot(i){
@@ -977,7 +1361,7 @@ function discardSlot(i){
   if (s.state !== 'burnt') return;
   s.state = 'empty'; s.fill = null;
   sfx.trash();
-  floatText(moldEls[i], '🗑️ 버렸다!', 'soft');
+  floatText(moldEls[i], L.floatTossed, 'soft');
   renderSlot(i);
 }
 
@@ -1008,10 +1392,10 @@ function takeOut(i){
     sfx.sale();
     if (combo >= 2) sfx.sparkle();
     renderSlot(i);
-    floatText(m, '+' + gain.toLocaleString('ko-KR') + '원', combo >= 2 ? 'combo' : 'gain');
-    if (bonus > 0) floatText(m, '🔥 ' + combo + '콤보 +' + bonus + '원', 'combo');
+    floatText(m, '+' + fmtMoney(gain, curLang), combo >= 2 ? 'combo' : 'gain');
+    if (bonus > 0) floatText(m, tpl(L.floatCombo, { n: combo, bonus: fmtMoney(bonus, curLang) }), 'combo');
     var custEl = customersEl.querySelector('[data-cid="' + c.id + '"]');
-    if (custEl) floatText(custEl, c.remaining <= 0 ? '감사합니다! 💛' : '맛있어! 😋', 'soft');
+    if (custEl) floatText(custEl, c.remaining <= 0 ? L.floatThanks : L.floatYummy, 'soft');
     if (c.remaining <= 0) {
       c.leaving = true;
       renderCustomers();
@@ -1029,7 +1413,7 @@ function takeOut(i){
     }
   } else {
     sfx.err();
-    toast('지금은 ' + f.emoji + ' ' + f.name + ' 주문이 없어요 🥺');
+    toast(tpl(L.toastNoOrder, { name: f.emoji + ' ' + fillName(fillKey) }));
     renderSlot(i);
   }
 }
@@ -1050,7 +1434,7 @@ function onSlotTap(i){
     if (selectedMat === 'batter') {
       sfx.err();
       shakeMold(i);
-      toast('앙금을 골라서 넣어주세요! 🫘 🍮 🍕');
+      toast(L.toastNeedFill);
       return;
     }
     s.fill = selectedMat;
@@ -1069,7 +1453,7 @@ function onSlotTap(i){
       shakeMold(i);
       s.lockUntil = now + 220;
       var left = ((GOLDEN_START - t) / 1000).toFixed(1);
-      toast('아직 덜 익었어요! ' + left + '초만 더…');
+      toast(tpl(L.toastEarly, { n: left }));
       return;
     }
     if (t >= GOLDEN_END) { burnSlot(i); return; }
@@ -1113,15 +1497,14 @@ function tickSlots(now){
       m.classList.toggle('golden', golden);
       if (golden) {
         sfx.sizzle();
-        setHint(i, s.state === 'side1' ? '지금 뒤집기! 🔄' : '지금 꺼내기! 🐟');
+        setHint(i, s.state === 'side1' ? L.hintSide1Gold : L.hintSide2Gold);
       } else {
-        setHint(i, s.state === 'side1' ? '앞면 굽는 중…' : '뒷면 굽는 중…');
+        setHint(i, s.state === 'side1' ? L.hintSide1 : L.hintSide2);
       }
     }
   }
 }
 
-var lastFrame = 0;
 function frame(){
   requestAnimationFrame(frame);
   var now = performance.now();
@@ -1172,65 +1555,56 @@ function startGame(){
   ensureAudio();
   sfx.start();
   var raw = (nameInput.value || '').trim();
-  owner = raw ? raw.slice(0, 12) : '붕어빵 사장님';
+  owner = raw ? raw.slice(0, 12) : L.defaultOwner;
   resetGame();
   showScreen('game');
   var now = performance.now();
   startAt = now;
   endAt = now + ROUND_MS;
   running = true;
-  ga('game_start', {});
+  ga('game_start', { lang: curLang });
 }
 
-function gradeFor(m){
-  if (m >= 27000) return { emoji:'👑', title:'전설의 포장마차 CEO', desc:'오늘 동네 붕어빵계를 평정했어요!' };
-  if (m >= 15000) return { emoji:'🔥', title:'줄 서는 붕세권 맛집', desc:'손님이 줄을 서네요. 내일도 대박 예감!' };
-  if (m >= 3000)  return { emoji:'🐟', title:'정겨운 동네 붕어빵집', desc:'따뜻한 온기가 동네에 퍼졌어요.' };
-  return { emoji:'💨', title:'숯검댕이 견습생', desc:'다음엔 더 노릇노릇하게 구워봐요!' };
+function gradeKeyFor(m){
+  if (m >= 27000) return 'legend';
+  if (m >= 15000) return 'hot';
+  if (m >= 3000)  return 'cozy';
+  return 'rookie';
 }
 
-function computeFortune(counts){
+function computeFortuneKey(counts){
   var total = counts.redbean + counts.custard + counts.pizza;
-  if (total === 0) return FORTUNES.none;
+  if (total === 0) return 'none';
   var max = Math.max(counts.redbean, counts.custard, counts.pizza);
   var tops = [];
   for (var i = 0; i < ORDER_FILLS.length; i++) {
     if (counts[ORDER_FILLS[i]] === max) tops.push(ORDER_FILLS[i]);
   }
-  if (tops.length >= 2) return FORTUNES.allrounder;
-  return FORTUNES[tops[0]];
-}
-
-function koreanDate(d){
-  var wd = ['일','월','화','수','목','금','토'];
-  return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + wd[d.getDay()] + ')';
-}
-function ownerHonorific(o){
-  return /사장님$/.test((o || '').trim()) ? o : o + ' 사장님';
+  if (tops.length >= 2) return 'allrounder';
+  return tops[0];
 }
 
 function finishGame(){
   if (!running) return;
   running = false;
   var counts = { redbean:soldBy.redbean, custard:soldBy.custard, pizza:soldBy.pizza };
-  var grade = gradeFor(money);
-  var fortune = computeFortune(counts);
   result = {
     owner: owner,
     money: money,
     sold: sold,
     maxCombo: maxCombo,
     counts: counts,
-    grade: grade,
-    fortune: fortune,
-    dateLabel: koreanDate(new Date())
+    gradeKey: gradeKeyFor(money),
+    fortuneKey: computeFortuneKey(counts),
+    date: new Date()
   };
   ga('game_complete', {
     revenue: money,
     sold: sold,
     max_combo: maxCombo,
-    grade: grade.title,
-    top_fill: fortune.key
+    grade: result.gradeKey,
+    top_fill: result.fortuneKey,
+    lang: curLang
   });
   sfx.finish();
   fillResultUI();
@@ -1242,28 +1616,30 @@ function finishGame(){
 
 function fillResultUI(){
   var R = result;
-  $('#res-grade-emoji').textContent = R.grade.emoji;
-  $('#res-grade-title').textContent = R.grade.title;
-  $('#res-grade-desc').textContent = R.grade.desc;
-  $('#res-money').textContent = R.money.toLocaleString('ko-KR') + '원';
-  $('#res-sold').textContent = R.sold + '마리';
+  if (!R) return;
+  var g = L['grade_' + R.gradeKey];
+  var fo = L.fortunes[R.fortuneKey];
+  $('#res-grade-emoji').textContent = GRADE_EMOJI[R.gradeKey];
+  $('#res-grade-title').textContent = g.title;
+  $('#res-grade-desc').textContent = g.desc;
+  $('#res-money').textContent = fmtMoney(R.money, curLang);
+  $('#res-sold').textContent = fmtSold(R.sold, curLang);
   $('#res-combo').textContent = String(R.maxCombo);
-  $('#res-fortune-title').textContent = R.fortune.emoji + ' ' + R.fortune.title;
-  $('#res-fortune-line').textContent = R.fortune.line;
-  $('#res-fortune-snack').textContent = R.fortune.snack;
-  $('#res-fortune-item').textContent = R.fortune.item;
+  $('#res-fortune-title').textContent = FORTUNE_EMOJI[R.fortuneKey] + ' ' + fo.title;
+  $('#res-fortune-line').textContent = fo.line;
+  $('#res-fortune-snack').textContent = fo.snack;
+  $('#res-fortune-item').textContent = fo.item;
   var total = R.counts.redbean + R.counts.custard + R.counts.pizza;
   $('#res-fortune-mix').textContent = total === 0
-    ? '오늘은 아직 붕어빵을 못 팔았어요 🥺'
-    : '오늘 판매: 🫘 팥 ' + R.counts.redbean + ' · 🍮 슈크림 ' + R.counts.custard + ' · 🍕 피자 ' + R.counts.pizza;
+    ? L.fortune_mixNone
+    : (L.fortune_mix + (curLang === 'ja' || curLang === 'zh' ? '：' : ': ') + mixText(R.counts));
   // color fortune fish
-  var fkey = R.fortune.key;
-  var fillColor = FILLS[fkey] ? FILLS[fkey].color : (fkey === 'allrounder' ? '#E8A44A' : '#C99A55');
+  var fillColor = FILLS[R.fortuneKey] ? FILLS[R.fortuneKey].color : (R.fortuneKey === 'allrounder' ? '#E8A44A' : '#C99A55');
   var ff = document.querySelector('.js-fortune-fish');
   if (ff) ff.style.setProperty('--fill', fillColor);
   fortuneCard.style.setProperty('--fill', fillColor);
-  cardThumb.innerHTML = '카드 만드는 중…';
   cardThumb.style.padding = '6px';
+  cardThumb.textContent = L.cardMaking;
 }
 
 /* ================= start / retry / share / save ================= */
@@ -1280,6 +1656,14 @@ function ensureFonts(){
     jobs.push(document.fonts.load('700 28px "Noto Sans KR"'));
     jobs.push(document.fonts.load('600 28px "Noto Sans KR"'));
     jobs.push(document.fonts.load('400 24px "Noto Sans KR"'));
+    if (curLang === 'ja') {
+      jobs.push(document.fonts.load('800 28px "Noto Sans JP"'));
+      jobs.push(document.fonts.load('600 28px "Noto Sans JP"'));
+    }
+    if (curLang === 'zh') {
+      jobs.push(document.fonts.load('800 28px "Noto Sans TC"'));
+      jobs.push(document.fonts.load('600 28px "Noto Sans TC"'));
+    }
   } catch(e){}
   return Promise.all(jobs).then(function(){ return document.fonts.ready; }).catch(function(){});
 }
@@ -1304,6 +1688,16 @@ function wrapLines(c, text, maxW){
   }
   if (cur) lines.push(cur);
   return lines;
+}
+function cardTitleFont(px){
+  if (curLang === 'ja') return '800 ' + px + 'px "Noto Sans JP","Noto Sans KR","Malgun Gothic",sans-serif';
+  if (curLang === 'zh') return '800 ' + px + 'px "Noto Sans TC","Noto Sans KR","Malgun Gothic",sans-serif';
+  return '400 ' + px + 'px Jua,"Noto Sans KR","Malgun Gothic",sans-serif';
+}
+function cardBodyFont(weight, px){
+  if (curLang === 'ja') return weight + ' ' + px + 'px "Noto Sans JP","Noto Sans KR","Malgun Gothic",sans-serif';
+  if (curLang === 'zh') return weight + ' ' + px + 'px "Noto Sans TC","Noto Sans KR","Malgun Gothic",sans-serif';
+  return weight + ' ' + px + 'px "Noto Sans KR","Malgun Gothic",sans-serif';
 }
 function drawCardFish(c, cx, cy, s, flip, fillColor){
   c.save();
@@ -1336,6 +1730,9 @@ function buildCardCanvas(){
   var x = cv.getContext('2d');
   var R = result;
   if (!R) return cv;
+  var g = L['grade_' + R.gradeKey];
+  var fo = L.fortunes[R.fortuneKey];
+  var F_EMOJI = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", serif';
 
   // background
   var bg = x.createLinearGradient(0, 0, 0, H);
@@ -1356,16 +1753,13 @@ function buildCardCanvas(){
   x.strokeStyle = 'rgba(185,106,32,.35)'; x.lineWidth = 3; rrect(x, 52, 52, W - 104, H - 104, 32); x.stroke();
 
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  var F_TITLE = 'Jua, "Noto Sans KR", "Malgun Gothic", sans-serif';
-  var F_BODY = '"Noto Sans KR", "Malgun Gothic", sans-serif';
-  var F_EMOJI = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", serif';
-  var fortuneFill = FILLS[R.fortune.key] ? FILLS[R.fortune.key].color : (R.fortune.key === 'allrounder' ? '#E8A44A' : '#C99A55');
+  var fortuneFill = FILLS[R.fortuneKey] ? FILLS[R.fortuneKey].color : (R.fortuneKey === 'allrounder' ? '#E8A44A' : '#C99A55');
 
   // header
-  x.fillStyle = '#8E4A15'; x.font = '700 32px ' + F_BODY;
-  x.fillText('🐟 붕어빵 굽기 타이쿤 · 영업 일지', W / 2, 112);
-  x.fillStyle = '#6B3A12'; x.font = '600 27px ' + F_BODY;
-  x.fillText(R.dateLabel + ' · ' + R.owner, W / 2, 154);
+  x.fillStyle = '#8E4A15'; x.font = cardBodyFont(700, 32);
+  x.fillText(L.cardHeader, W / 2, 112, 900);
+  x.fillStyle = '#6B3A12'; x.font = cardBodyFont(600, 27);
+  x.fillText(fmtDateLabel(R.date, curLang) + ' · ' + R.owner, W / 2, 154, 900);
 
   // decorative fish
   drawCardFish(x, 150, 250, 0.8, false, fortuneFill);
@@ -1373,31 +1767,31 @@ function buildCardCanvas(){
 
   // grade
   x.font = '88px ' + F_EMOJI;
-  x.fillText(R.grade.emoji, W / 2, 252);
-  x.fillStyle = '#7B2D26'; x.font = '400 56px ' + F_TITLE;
-  x.fillText(R.grade.title, W / 2, 326, 640);
+  x.fillText(GRADE_EMOJI[R.gradeKey], W / 2, 252);
+  x.fillStyle = '#7B2D26'; x.font = cardTitleFont(56);
+  x.fillText(g.title, W / 2, 326, 640);
 
   // revenue panel
   x.fillStyle = '#FFFBF2'; rrect(x, 90, 352, 900, 154, 32); x.fill();
   x.strokeStyle = '#E2B57C'; x.lineWidth = 5; rrect(x, 90, 352, 900, 154, 32); x.stroke();
-  x.fillStyle = '#9A6B3F'; x.font = '700 28px ' + F_BODY;
-  x.fillText('오늘 매출', W / 2, 398);
-  x.fillStyle = '#C0392B'; x.font = '400 88px ' + F_TITLE;
-  x.fillText(R.money.toLocaleString('ko-KR') + '원', W / 2, 486, 820);
+  x.fillStyle = '#9A6B3F'; x.font = cardBodyFont(700, 28);
+  x.fillText(L.cardRevenue, W / 2, 398);
+  x.fillStyle = '#C0392B'; x.font = cardTitleFont(88);
+  x.fillText(fmtMoney(R.money, curLang), W / 2, 486, 820);
 
   // stats strip
   var cells = [
-    ['판매 마리', R.sold + '마리'],
-    ['최고 콤보', '🔥 ' + R.maxCombo],
-    ['메뉴 구성', '🫘' + R.counts.redbean + ' 🍮' + R.counts.custard + ' 🍕' + R.counts.pizza]
+    [L.cardSoldL, tpl(L.cardSold, { n: R.sold })],
+    [L.cardComboL, '🔥 ' + R.maxCombo],
+    [L.cardMixL, '🫘' + R.counts.redbean + ' 🍮' + R.counts.custard + ' 🍕' + R.counts.pizza]
   ];
   for (var ci = 0; ci < cells.length; ci++) {
     var cx = 90 + ci * 310;
     x.fillStyle = '#FFF3DE'; rrect(x, cx, 524, 293, 78, 22); x.fill();
     x.strokeStyle = '#EAC38F'; x.lineWidth = 4; rrect(x, cx, 524, 293, 78, 22); x.stroke();
-    x.fillStyle = '#9A6B3F'; x.font = '700 22px ' + F_BODY;
-    x.fillText(cells[ci][0], cx + 146, 558);
-    x.fillStyle = '#5A2D12'; x.font = '400 32px ' + F_TITLE;
+    x.fillStyle = '#9A6B3F'; x.font = cardBodyFont(700, 22);
+    x.fillText(cells[ci][0], cx + 146, 558, 270);
+    x.fillStyle = '#5A2D12'; x.font = cardTitleFont(32);
     x.fillText(cells[ci][1], cx + 146, 594, 268);
   }
 
@@ -1405,24 +1799,25 @@ function buildCardCanvas(){
   x.fillStyle = '#FFF7E8'; rrect(x, 90, 620, 900, 588, 36); x.fill();
   x.strokeStyle = '#D89A50'; x.lineWidth = 5; x.setLineDash([14, 10]); rrect(x, 90, 620, 900, 588, 36); x.stroke(); x.setLineDash([]);
 
-  x.fillStyle = '#B9521E'; x.font = '400 38px ' + F_TITLE;
-  x.fillText('🔮 오늘의 붕어빵 먹방 운세', W / 2, 686);
-  x.fillStyle = '#7B2D26'; x.font = '400 46px ' + F_TITLE;
-  x.fillText(R.fortune.emoji + ' ' + R.fortune.title, W / 2, 748, 820);
+  x.fillStyle = '#B9521E'; x.font = cardTitleFont(38);
+  x.fillText(L.fortuneKicker, W / 2, 686, 800);
+  x.fillStyle = '#7B2D26'; x.font = cardTitleFont(46);
+  x.fillText(FORTUNE_EMOJI[R.fortuneKey] + ' ' + fo.title, W / 2, 748, 820);
 
-  // fortune line (auto-fit into 3 lines)
+  // fortune line (auto-fit into <=4 lines)
   var fs = 35;
-  x.font = '600 ' + fs + 'px ' + F_BODY;
-  var lines = wrapLines(x, R.fortune.line, 790);
-  while (lines.length > 3 && fs > 26) {
+  x.font = cardBodyFont(600, fs);
+  var lines = wrapLines(x, fo.line, 790);
+  while (lines.length > 4 && fs > 24) {
     fs -= 3;
-    x.font = '600 ' + fs + 'px ' + F_BODY;
-    lines = wrapLines(x, R.fortune.line, 790);
+    x.font = cardBodyFont(600, fs);
+    lines = wrapLines(x, fo.line, 790);
   }
   x.fillStyle = '#4A2C1A';
-  var lineStartY = 812;
-  for (var li = 0; li < Math.min(lines.length, 3); li++) {
-    x.fillText(lines[li], W / 2, lineStartY + li * 48);
+  var lh = Math.round(fs * 1.34);
+  var lineStartY = lines.length >= 4 ? 796 : 812;
+  for (var li = 0; li < Math.min(lines.length, 4); li++) {
+    x.fillText(lines[li], W / 2, lineStartY + li * lh);
   }
 
   // divider
@@ -1430,29 +1825,26 @@ function buildCardCanvas(){
   x.beginPath(); x.moveTo(150, 948); x.lineTo(W - 150, 948); x.stroke(); x.setLineDash([]);
 
   // tags
-  x.fillStyle = '#9A6B3F'; x.font = '600 26px ' + F_BODY;
-  x.fillText('🍵 찰떡 궁합 겨울 간식', W / 2, 992);
-  x.fillStyle = '#5A2D12'; x.font = '400 36px ' + F_TITLE;
-  x.fillText(R.fortune.snack, W / 2, 1040, 800);
+  x.fillStyle = '#9A6B3F'; x.font = cardBodyFont(600, 26);
+  x.fillText(L.cardSnackL, W / 2, 992, 800);
+  x.fillStyle = '#5A2D12'; x.font = cardTitleFont(36);
+  x.fillText(fo.snack, W / 2, 1040, 800);
 
-  x.fillStyle = '#9A6B3F'; x.font = '600 26px ' + F_BODY;
-  x.fillText('🍀 행운 아이템', W / 2, 1094);
-  x.fillStyle = '#5A2D12'; x.font = '400 36px ' + F_TITLE;
-  x.fillText(R.fortune.item, W / 2, 1142, 800);
+  x.fillStyle = '#9A6B3F'; x.font = cardBodyFont(600, 26);
+  x.fillText(L.cardItemL, W / 2, 1094, 800);
+  x.fillStyle = '#5A2D12'; x.font = cardTitleFont(36);
+  x.fillText(fo.item, W / 2, 1142, 800);
 
   // mix
   var totalSold = R.counts.redbean + R.counts.custard + R.counts.pizza;
-  x.fillStyle = '#A57345'; x.font = '700 24px ' + F_BODY;
-  x.fillText(totalSold === 0
-    ? '오늘은 아직 붕어빵을 못 팔았어요 🥺'
-    : '오늘 판매 · 🫘 팥 ' + R.counts.redbean + ' · 🍮 슈크림 ' + R.counts.custard + ' · 🍕 피자 ' + R.counts.pizza,
-    W / 2, 1182, 800);
+  x.fillStyle = '#A57345'; x.font = cardBodyFont(700, 24);
+  x.fillText(totalSold === 0 ? L.fortune_mixNone : tpl(L.cardMix, { mix: mixText(R.counts) }), W / 2, 1182, 800);
 
   // footer
-  x.fillStyle = '#8E4A15'; x.font = '400 30px ' + F_TITLE;
-  x.fillText('오늘도 수고했어요, ' + ownerHonorific(R.owner) + '!', W / 2, 1244, 760);
-  x.fillStyle = '#A57345'; x.font = '700 21px ' + F_BODY;
-  x.fillText('🐟 붕어빵 굽기 타이쿤 · threads @ohoraaus · ohoraaus.github.io/bungeoppang', W / 2, 1282, 900);
+  x.fillStyle = '#8E4A15'; x.font = cardTitleFont(30);
+  x.fillText(tpl(L.cardThanks, { owner: fmtHonorific(R.owner, curLang) }), W / 2, 1244, 780);
+  x.fillStyle = '#A57345'; x.font = cardBodyFont(700, 21);
+  x.fillText(L.cardFooter, W / 2, 1282, 920);
 
   return cv;
 }
@@ -1465,9 +1857,9 @@ function refreshCardPreview(){
     var url = cv.toDataURL('image/png');
     result.cardUrl = url;
     cardThumb.style.padding = '0';
-    cardThumb.innerHTML = '<img id="card-preview" alt="영업 일지 카드 미리보기" src="' + url + '">';
+    cardThumb.innerHTML = '<img id="card-preview" alt="journal card preview" src="' + url + '">';
   } catch(e){
-    cardThumb.textContent = '미리보기를 만들지 못했어요';
+    cardThumb.textContent = L.previewFail;
   }
 }
 
@@ -1477,7 +1869,9 @@ function downloadCard(){
     try {
       var cv = buildCardCanvas();
       var safeName = result.owner.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_');
-      var fname = '붕어빵_영업일지_' + safeName + '_' + result.dateLabel.replace(/[^0-9]/g, '').slice(0, 8) + '.png';
+      var d = result.date;
+      var ymd = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+      var fname = L.filePrefix + safeName + '_' + ymd + '.png';
       function trigger(href, revoke){
         var a = document.createElement('a');
         a.href = href; a.download = fname;
@@ -1488,16 +1882,16 @@ function downloadCard(){
         cv.toBlob(function(blob){
           if (blob) trigger(URL.createObjectURL(blob), true);
           else trigger(cv.toDataURL('image/png'), false);
-          ga('share_click', { method:'card_save' });
-          toast('영업 일지 카드가 저장됐어요! 📸');
+          ga('share_click', { method:'card_save', lang: curLang });
+          toast(L.savedToast);
         }, 'image/png');
       } else {
         trigger(cv.toDataURL('image/png'), false);
-        ga('share_click', { method:'card_save' });
-        toast('영업 일지 카드가 저장됐어요! 📸');
+        ga('share_click', { method:'card_save', lang: curLang });
+        toast(L.savedToast);
       }
     } catch(e){
-      toast('카드 저장에 실패했어요 😢');
+      toast(L.saveFail);
     }
   });
 }
@@ -1522,27 +1916,31 @@ function legacyCopy(text){
 function shareResult(){
   if (!result) return;
   var R = result;
-  var text = '오늘 붕어빵 ' + R.sold + '마리 팔아서 ' + R.money.toLocaleString('ko-KR') + '원 벌었다! 🐟 '
-    + R.grade.emoji + ' ' + R.grade.title + '\n🔮 오늘의 붕어빵 먹방 운세: ' + R.fortune.emoji + ' ' + R.fortune.title;
+  var text = tpl(L.shareText, {
+    sold: fmtSold(R.sold, curLang),
+    money: fmtMoney(R.money, curLang),
+    grade: L['grade_' + R.gradeKey].title,
+    fortune: FORTUNE_EMOJI[R.fortuneKey] + ' ' + L.fortunes[R.fortuneKey].title
+  });
   var url = (location.protocol === 'http:' || location.protocol === 'https:') ? location.href.split('#')[0] : SHARE_URL;
   var coarse = false;
   try { coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches; } catch(e){}
   if (coarse && navigator.share) {
-    navigator.share({ title:'🐟 붕어빵 굽기 타이쿤', text: text, url: url }).then(function(){
-      ga('share_click', { method:'native' });
-      toast('공유 완료! 💌');
+    navigator.share({ title: L.shareTitle, text: text, url: url }).then(function(){
+      ga('share_click', { method:'native', lang: curLang });
+      toast(L.sharedToast);
     }).catch(function(err){
       if (err && err.name === 'AbortError') return;
       copyText(text + '\n' + url).then(function(ok){
-        ga('share_click', { method:'clipboard' });
-        toast(ok ? '링크가 복사됐어요! 📋' : '링크: ' + url);
+        ga('share_click', { method:'clipboard', lang: curLang });
+        toast(ok ? L.copiedToast : (L.linkPrefix + url));
       });
     });
     return;
   }
   copyText(text + '\n' + url).then(function(ok){
-    ga('share_click', { method:'clipboard' });
-    toast(ok ? '링크가 복사됐어요! 📋' : '링크: ' + url);
+    ga('share_click', { method:'clipboard', lang: curLang });
+    toast(ok ? L.copiedToast : (L.linkPrefix + url));
   });
 }
 
@@ -1550,24 +1948,27 @@ btnSave.addEventListener('click', downloadCard);
 btnShare.addEventListener('click', shareResult);
 
 /* ================= init ================= */
+curLang = detectLang();
+applyLanguage(curLang, false);
 buildMolds();
 initSnow();
 window.addEventListener('resize', function(){ initSnow(); });
 requestAnimationFrame(frame);
+refreshMuteBtn();
 
 /* read-only state hook (debug / verification) */
 window.__bpState = function(){
   var now = performance.now();
   return {
     screen: screenName, running: running, owner: owner, selectedMat: selectedMat,
-    money: money, sold: sold, combo: combo, maxCombo: maxCombo, soldBy: soldBy,
+    lang: curLang, money: money, sold: sold, combo: combo, maxCombo: maxCombo, soldBy: soldBy,
     remainingMs: running ? Math.max(0, endAt - now) : 0,
     slots: slots.map(function(s){
       return { state:s.state, fill:s.fill, t: (s.state === 'side1' || s.state === 'side2') ? Math.round(now - s.t0) : 0 };
     }),
     customers: customers.map(function(c){ return { fill:c.fill, remaining:c.remaining, leaving:c.leaving }; }),
-    fortune: result ? result.fortune.key : null,
-    grade: result ? result.grade.title : null,
+    fortune: result ? result.fortuneKey : null,
+    grade: result ? result.gradeKey : null,
     hasCard: !!(result && result.cardUrl)
   };
 };
