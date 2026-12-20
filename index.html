@@ -54,7 +54,11 @@ html[lang="ja"] .lang-sheet-title, html[lang^="zh"] .lang-sheet-title,
 html[lang="ja"] .empty-mark, html[lang^="zh"] .empty-mark,
 html[lang="ja"] .float-txt, html[lang^="zh"] .float-txt,
 html[lang="ja"] .stat b, html[lang^="zh"] .stat b,
-html[lang="ja"] .fill-chip, html[lang^="zh"] .fill-chip{font-weight:800;}
+html[lang="ja"] .fill-chip, html[lang^="zh"] .fill-chip,
+html[lang="ja"] .home-btn, html[lang^="zh"] .home-btn,
+html[lang="ja"] .king-title, html[lang^="zh"] .king-title,
+html[lang="ja"] .king-sub, html[lang^="zh"] .king-sub,
+html[lang="ja"] .king-hint, html[lang^="zh"] .king-hint{font-weight:800;}
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
 html,body{height:100%; margin:0;}
 body{
@@ -88,6 +92,15 @@ button{font-family:inherit;}
 }
 .btn-lang:active{transform:translateY(2px); box-shadow:none;}
 .btn-lang.lang-hud{flex:0 0 auto; padding:3px 7px; font-size:11.5px; border-radius:12px; height:34px;}
+.home-btn{
+  flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  height:34px; padding:0 12px; border-radius:999px; border:2px solid #e3b77e; background:#FFF8EC;
+  color:#7B2D26; font-family:var(--font-title); font-size:12.5px; line-height:1;
+  box-shadow:0 2px 0 #d9a45e; cursor:pointer; white-space:nowrap;
+}
+.home-btn:active{transform:translateY(2px); box-shadow:none;}
+.hud-row.hud-sub{margin-top:1px;}
+.hud-spacer{flex:1;}
 .lang-modal{position:absolute; inset:0; z-index:80; display:flex; align-items:center; justify-content:center; padding:18px;}
 .lang-modal[hidden]{display:none;}
 .lang-mask{position:absolute; inset:0; background:rgba(30,16,8,.58);}
@@ -157,6 +170,11 @@ button{font-family:inherit;}
 .step-ico{font-size:22px; flex:0 0 auto; line-height:1;}
 .howto b{display:block; font-family:var(--font-title); font-weight:400; font-size:16px; color:#5a2d12; line-height:1.15;}
 .howto small{display:block; font-size:11.5px; color:#966a42; font-weight:600; line-height:1.3;}
+.king-hint{
+  margin:10px 0 0; width:100%; text-align:center; font-family:var(--font-title); font-size:12.5px;
+  color:#8a4b12; background:linear-gradient(180deg,#FFF6CE,#FFE49A); border:1.5px dashed #D9A03A;
+  border-radius:14px; padding:7px 10px; line-height:1.4; word-break:keep-all;
+}
 .btn-primary{
   width:100%; margin-top:14px; border:0; border-radius:20px; padding:15px 16px;
   background:linear-gradient(180deg,#f6a63c,#e0682b); color:#fff; font-family:var(--font-title);
@@ -363,6 +381,19 @@ button{font-family:inherit;}
 .grade-emoji{font-size:32px; line-height:1.1;}
 .grade-title{font-family:var(--font-title); font-size:22px; color:#7B2D26; line-height:1.2;}
 .grade-desc{font-size:12px; color:#8a5a33; font-weight:700; margin-top:2px;}
+.king-banner{
+  display:flex; align-items:center; gap:10px; padding:8px 13px;
+  background:linear-gradient(180deg,#FFF4B8 0%,#FFD85F 55%,#F3B22A 100%);
+  border:2.5px solid #B9781A; border-radius:20px;
+  box-shadow:0 4px 0 #B9781A, 0 0 18px rgba(255,190,70,.5);
+  animation:kingPop .45s ease-out;
+}
+.king-banner[hidden]{display:none;}
+.king-crown{font-size:31px; line-height:1; flex:0 0 auto; filter:drop-shadow(0 2px 2px rgba(120,60,0,.35)); animation:lampSway 1.8s ease-in-out infinite alternate;}
+.king-text{min-width:0;}
+.king-title{font-family:var(--font-title); font-size:19px; color:#7B2D26; line-height:1.2; text-shadow:0 2px 0 #fff6c8;}
+.king-sub{font-size:11px; font-weight:700; color:#7a4b12; margin-top:2px; line-height:1.3;}
+@keyframes kingPop{0%{transform:scale(.72); opacity:0;} 60%{transform:scale(1.06); opacity:1;} 100%{transform:scale(1);}}
 .stats{display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:7px;}
 .stat{background:#FFFBF2; border:2px solid #E7C08D; border-radius:16px; padding:6px 8px; text-align:center; box-shadow:0 3px 0 #DDB075;}
 .stat span{display:block; font-size:11px; font-weight:700; color:#9a6b3f;}
@@ -372,6 +403,12 @@ button{font-family:inherit;}
   position:relative; background:linear-gradient(180deg,#FFF9EF,#FFF1D8); border:2.5px dashed #D89A50;
   border-radius:22px; padding:10px 13px 11px; box-shadow:0 4px 0 #E3B77E;
 }
+.fortune-card.king{
+  border-color:#E0A020; border-style:solid;
+  background:linear-gradient(180deg,#FFFBE6,#FFEFB8);
+  box-shadow:0 4px 0 #D9A02A, 0 0 22px rgba(255,200,80,.45);
+}
+.fortune-card.king .fortune-kicker{color:#A8620A;}
 .fortune-kicker{font-family:var(--font-title); font-size:15px; color:#B9521E; display:flex; align-items:center; gap:5px;}
 .fortune-top{display:flex; align-items:center; gap:9px; margin-top:3px;}
 .fortune-fish{width:72px; flex:0 0 auto; --fish:#E2A34D; --shade:#C57C2C; --line:#8E4A15; --fill:#7B2D26;}
@@ -463,6 +500,7 @@ button{font-family:inherit;}
         <li><span class="step-num">2</span><span class="step-ico">🫘</span><div><b data-i18n="how2t">앙금 넣기</b><small data-i18n="how2d">팥·슈크림·피자로 손님 주문 맞추기</small></div></li>
         <li><span class="step-num">3</span><span class="step-ico">🔄</span><div><b data-i18n="how3t">뒤집고 꺼내기</b><small data-i18n="how3d">노릇노릇해질 때 탭! 탄 건 탭해서 버리기</small></div></li>
       </ol>
+      <p class="king-hint" data-i18n="kingHint">👑 탄 붕어빵 0 · 주문 없는 꺼내기 0으로 10마리 이상 완판하면 장사왕!</p>
       <button id="btn-start" type="button" class="btn-primary" data-i18n="startBtn">영업 시작하기 🔥</button>
       <a class="threads-link" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener" data-i18n="threadsLink">🧵 @ohoraaus 스레드 구경하기</a>
     </div>
@@ -475,6 +513,10 @@ button{font-family:inherit;}
         <div class="hud-pill time">⏱ <b id="hud-time">45</b><span data-i18n="secUnit">초</span></div>
         <div class="hud-pill money" id="money-pill">💰 <b id="hud-money">0원</b></div>
         <div class="hud-pill combo" id="combo-pill">🔥 <b id="hud-combo">0</b><span data-i18n="comboUnit">콤보</span></div>
+      </div>
+      <div class="hud-row hud-sub">
+        <button id="btn-home" type="button" class="home-btn" data-i18n="homeBtn">🏠 처음으로</button>
+        <span class="hud-spacer"></span>
         <button id="btn-lang-hud" type="button" class="btn-lang lang-hud js-lang" aria-label="Language">🌐 KO</button>
         <button id="btn-mute" type="button" class="mute-btn" aria-label="효과음 켜기/끄기">🔊</button>
       </div>
@@ -506,13 +548,20 @@ button{font-family:inherit;}
       <div class="grade-title" id="res-grade-title"></div>
       <div class="grade-desc" id="res-grade-desc"></div>
     </div>
+    <div class="king-banner" id="res-king-banner" hidden>
+      <div class="king-crown" aria-hidden="true">👑</div>
+      <div class="king-text">
+        <div class="king-title" data-i18n="kingTitle">다 팔았네요! 장사왕입니다!</div>
+        <div class="king-sub" data-i18n="kingSub">🔥 탄 붕어빵 0 · 주문 없는 꺼내기 0 · 10마리 이상 완벽 완판!</div>
+      </div>
+    </div>
     <div class="stats">
       <div class="stat big"><span data-i18n="statMoney">오늘 매출</span><b id="res-money">0원</b></div>
       <div class="stat"><span data-i18n="statSold">판매 마리</span><b id="res-sold">0마리</b></div>
       <div class="stat"><span data-i18n="statCombo">최고 콤보</span><b id="res-combo">0</b></div>
     </div>
     <div class="fortune-card" id="fortune-card">
-      <div class="fortune-kicker" data-i18n="fortuneKicker">🔮 오늘의 붕어빵 먹방 운세</div>
+      <div class="fortune-kicker" id="fortune-kicker" data-i18n="fortuneKicker">🔮 오늘의 붕어빵 먹방 운세</div>
       <div class="fortune-top">
         <div class="fortune-fish static-fish js-fortune-fish" aria-hidden="true"></div>
         <div>
@@ -576,8 +625,10 @@ var FILLS = {
 };
 var ORDER_FILLS = ['redbean','custard','pizza'];
 var AVATARS = ['🧑‍🎓','👩','🧓','👦','👧','🧔','👵','🧑‍💼','👩‍🦰','🧑‍🦱','🧣','🧤'];
-var FORTUNE_EMOJI = { redbean:'🫘', custard:'🍮', pizza:'🍕', allrounder:'🌈', none:'🥟' };
+var FORTUNE_EMOJI = { redbean:'🫘', custard:'🍮', pizza:'🍕', allrounder:'🌈', none:'🥟', king:'💰' };
+var FORTUNE_COLOR_KING = '#E8B923';
 var GRADE_EMOJI = { legend:'👑', hot:'🔥', cozy:'🐟', rookie:'💨' };
+var KING_MIN_SOLD = 10;   // 완판(장사왕): 탄 붕어빵 0 · 주문 없는 꺼내기 0 · 10마리 이상 판매
 
 /* ================= i18n ================= */
 var I18N = {
@@ -596,6 +647,12 @@ var I18N = {
     fill_redbean:'팥', fill_custard:'슈크림', fill_pizza:'피자',
     mat_batter:'반죽', batterSub:'빈 틀에 콕',
     moldEmpty:'빈 틀',
+    homeBtn:'🏠 처음으로',
+    kingHint:'👑 탄 붕어빵 0 · 주문 없는 꺼내기 0으로 10마리 이상 완판하면 장사왕!',
+    kingTitle:'다 팔았네요! 장사왕입니다!',
+    kingSub:'🔥 탄 붕어빵 0 · 주문 없는 꺼내기 0 · 10마리 이상 완벽 완판!',
+    fortuneKickerKing:'💰 장사왕의 특별 부자 운세',
+    shareKing:'👑 다 팔았네요! 장사왕입니다!',
     hintBatter:'앙금 넣기', hintSide1:'앞면 굽는 중…', hintSide1Gold:'지금 뒤집기! 🔄',
     hintSide2:'뒷면 굽는 중…', hintSide2Gold:'지금 꺼내기! 🐟', hintBurnt:'탭해서 버리기',
     toastNeedFill:'앙금을 골라서 넣어주세요! 🫘 🍮 🍕',
@@ -619,7 +676,8 @@ var I18N = {
       custard:{ title:'슈크림 달콤 행운 운세', line:'부드러움이 마음을 녹이는 날! 한 박자 쉬어가면 예상 못 한 귀여운 인연이 스르륵 녹아들어요 ✨', snack:'꿀 고구마 라떼', item:'노란 털장갑 🧤' },
       pizza:{ title:'피자 파워 열정 운세', line:'지글지글 열정이 활활! 망설였던 일에 과감히 도전하면 오늘의 주인공은 바로 당신이에요 🔥', snack:'치즈 핫도그', item:'주황색 비니 🧢' },
       allrounder:{ title:'올라운더 미식가 운세', line:'무엇이든 골고루 즐기는 팔방미인! 오늘은 어디서든 분위기 메이커가 되어 사랑받는 날이에요 💖', snack:'모둠 붕어빵 한 봉지 (역시 골고루!)', item:'무지개 스티커 🌈' },
-      none:{ title:'예비 붕집사 운세', line:'첫 붕어빵은 아껴둔 행운! 오늘은 배우는 날, 내일 대박을 위해 복을 저축했어요. 다음엔 꼭 노릇노릇 성공! 🍀', snack:'호빵 하나로 몸 녹이기', item:'붕어빵 모양 열쇠고리 🗝️' }
+      none:{ title:'예비 붕집사 운세', line:'첫 붕어빵은 아껴둔 행운! 오늘은 배우는 날, 내일 대박을 위해 복을 저축했어요. 다음엔 꼭 노릇노릇 성공! 🍀', snack:'호빵 하나로 몸 녹이기', item:'붕어빵 모양 열쇠고리 🗝️' },
+      king:{ title:'대박 부자되는 재물운', line:'노릇노릇 완벽하게 구워 하나도 남김없이 다 팔았네요! 오늘의 이 부지런함으로 재물운이 활짝 열려요. 들어오는 돈은 콕콕 붙잡고, 지갑은 점점 두둑해질 거예요 💰✨', snack:'금빛 꿀 호떡 한 봉지', item:'황금 저금통 🪙' }
     },
     btnSave:'📸 영업 일지 카드 저장', btnShare:'🔗 링크 복사·공유하기', btnAgain:'🔄 다시 영업하기',
     cardMaking:'카드 만드는 중…', previewFail:'미리보기를 만들지 못했어요',
@@ -653,6 +711,12 @@ var I18N = {
     fill_redbean:'Red Bean', fill_custard:'Custard', fill_pizza:'Pizza',
     mat_batter:'Batter', batterSub:'Empty mold',
     moldEmpty:'Empty',
+    homeBtn:'🏠 Home',
+    kingHint:'👑 0 burnt · 0 fish wasted · sell 10+ to become the Sales King!',
+    kingTitle:"All Sold Out! You're the Sales King!",
+    kingSub:'🔥 0 burnt · 0 fish wasted · 10+ sold · perfect sellout!',
+    fortuneKickerKing:"💰 Sales King's Special Wealth Fortune",
+    shareKing:"👑 Sold out! Sales King!",
     hintBatter:'Add filling', hintSide1:'Baking front…', hintSide1Gold:'Flip now! 🔄',
     hintSide2:'Baking back…', hintSide2Gold:'Take out now! 🐟', hintBurnt:'Tap to toss',
     toastNeedFill:'Pick a filling first! 🫘 🍮 🍕',
@@ -676,7 +740,8 @@ var I18N = {
       custard:{ title:'Custard Sweet-Luck Fortune', line:'A day when softness melts hearts! Take one gentle pause and a cute unexpected connection will melt right in ✨', snack:'Honey sweet-potato latte', item:'Yellow mittens 🧤' },
       pizza:{ title:'Pizza Power Passion Fortune', line:'Sizzling passion is blazing! Take a bold leap at what you’ve been hesitating over — today’s star is you 🔥', snack:'Cheesy hot dog', item:'Orange beanie 🧢' },
       allrounder:{ title:'All-Rounder Foodie Fortune', line:'You enjoy a bit of everything — a true all-rounder! Today you’ll be the mood-maker everyone adores, wherever you go 💖', snack:'A mixed bag of bungeoppang (of course!)', item:'Rainbow stickers 🌈' },
-      none:{ title:'Apprentice Fish-Bread Keeper', line:'Your first bungeoppang is luck saved up! Today was a day to learn — you banked fortune for tomorrow’s jackpot. Next time, golden success! 🍀', snack:'Warm up with a steamed bun', item:'Fish-shaped keyring 🗝️' }
+      none:{ title:'Apprentice Fish-Bread Keeper', line:'Your first bungeoppang is luck saved up! Today was a day to learn — you banked fortune for tomorrow’s jackpot. Next time, golden success! 🍀', snack:'Warm up with a steamed bun', item:'Fish-shaped keyring 🗝️' },
+      king:{ title:'Jackpot Wealth Fortune', line:'You baked them golden-perfect and sold out every single one! That spotless hustle swings your money luck wide open — cash that comes your way will stick, and your wallet is about to grow nice and full 💰✨', snack:'A bag of golden honey hotteok', item:'Golden piggy bank 🪙' }
     },
     btnSave:'📸 Save Journal Card', btnShare:'🔗 Copy · Share Link', btnAgain:'🔄 Open Again',
     cardMaking:'Making card…', previewFail:"Couldn't build preview",
@@ -710,6 +775,12 @@ var I18N = {
     fill_redbean:'あんこ', fill_custard:'カスタード', fill_pizza:'ピザ',
     mat_batter:'生地', batterSub:'空の型へ',
     moldEmpty:'空き型',
+    homeBtn:'🏠 ホーム',
+    kingHint:'👑 焦げ0・注文なしの取り出し0で10匹以上売ったら商売の王様！',
+    kingTitle:'完売！商売の王様です！',
+    kingSub:'🔥 焦げ0・注文なしの取り出し0・10匹以上で完璧な完売！',
+    fortuneKickerKing:'💰 商売王の特別・金運占い',
+    shareKing:'👑 完売！商売の王様です！',
     hintBatter:'あんを入れよう', hintSide1:'表を焼き中…', hintSide1Gold:'今ひっくり返す！🔄',
     hintSide2:'裏を焼き中…', hintSide2Gold:'今取り出す！🐟', hintBurnt:'タップして捨てる',
     toastNeedFill:'先に具を選んでね！🫘 🍮 🍕',
@@ -733,7 +804,8 @@ var I18N = {
       custard:{ title:'カスタード とろける幸運', line:'やわらかさが心を溶かす日！ひと呼吸おくと、思いがけない素敵なご縁がとろ〜り溶け込みます ✨', snack:'はちみつ焼き芋ラテ', item:'黄色いミトン 🧤' },
       pizza:{ title:'ピザ パワフル情熱運', line:'ジュージュー情熱全開！迷っていたことに思い切って挑戦すれば、今日の主役はあなたです 🔥', snack:'チーズホットドッグ', item:'オレンジのニット帽 🧢' },
       allrounder:{ title:'オールラウンダーグルメ占い', line:'なんでもバランスよく楽しむ万能さん！今日はどこでもムードメーカーになってみんなに愛される日 💖', snack:'詰め合わせたい焼き一袋（やっぱり全部！）', item:'レインボーステッカー 🌈' },
-      none:{ title:'たい焼き見習いの運勢', line:'最初のたい焼きは取っておいた幸運！今日は学びの日、明日の大当たりのために福を貯金しました。次はきっとこんがり成功！🍀', snack:'ふかふか肉まんで体を温める', item:'たい焼き型キーホルダー 🗝️' }
+      none:{ title:'たい焼き見習いの運勢', line:'最初のたい焼きは取っておいた幸運！今日は学びの日、明日の大当たりのために福を貯金しました。次はきっとこんがり成功！🍀', snack:'ふかふか肉まんで体を温める', item:'たい焼き型キーホルダー 🗝️' },
+      king:{ title:'大金運・大富豪占い', line:'こんがり完璧に焼き上げて、ひとつ残らず完売！今日のこの頑張りで金運が大きく開きます。入ってくるお金はしっかりつかまえて、お財布はどんどんふっくらしていくよ 💰✨', snack:'黄金のはちみつホットク一袋', item:'金色の貯金箱 🪙' }
     },
     btnSave:'📸 営業日誌カードを保存', btnShare:'🔗 リンクをコピー・シェア', btnAgain:'🔄 もう一度営業',
     cardMaking:'カード作成中…', previewFail:'プレビューを作れませんでした',
@@ -767,6 +839,12 @@ var I18N = {
     fill_redbean:'紅豆', fill_custard:'卡士達', fill_pizza:'披薩',
     mat_batter:'麵糊', batterSub:'點空模具',
     moldEmpty:'空模',
+    homeBtn:'🏠 首頁',
+    kingHint:'👑 烤焦0・無訂單出鍋0，賣出10條以上就是生意之王！',
+    kingTitle:'全部賣完！你就是生意之王！',
+    kingSub:'🔥 烤焦0・無訂單出鍋0・賣出10條以上完美完售！',
+    fortuneKickerKing:'💰 生意王的特別發財運勢',
+    shareKing:'👑 全部賣完！生意之王！',
     hintBatter:'放餡料', hintSide1:'烤正面中…', hintSide1Gold:'現在翻面！🔄',
     hintSide2:'烤背面中…', hintSide2Gold:'現在起鍋！🐟', hintBurnt:'點一下丟掉',
     toastNeedFill:'先選餡料喔！🫘 🍮 🍕',
@@ -790,7 +868,8 @@ var I18N = {
       custard:{ title:'卡士達 甜心好運勢', line:'柔軟的心能融化一切！稍微放慢一拍，意想不到的可愛緣分就會悄悄融進你心裡 ✨', snack:'蜂蜜地瓜拿鐵', item:'黃色毛線手套 🧤' },
       pizza:{ title:'披薩 滿滿熱情運勢', line:'熱情滋滋作響、火力全開！勇敢嘗試一直猶豫的事，今天的主角就是你 🔥', snack:'起司熱狗', item:'橘色毛帽 🧢' },
       allrounder:{ title:'全能吃貨運勢', line:'什麼都想嚐一點、樣樣都行的全能吃貨！今天不管到哪裡都會成為氣氛製造機，被大家喜愛 💖', snack:'綜合鯛魚燒一袋（當然要全都吃！）', item:'彩虹貼紙 🌈' },
-      none:{ title:'見習鯛魚燒師傅運勢', line:'第一條鯛魚燒是把好運先存起來！今天是學習日，為明天的大獎存了滿滿福氣。下次一定烤得金黃金黃！🍀', snack:'吃顆熱包子暖暖身', item:'鯛魚燒造型鑰匙圈 🗝️' }
+      none:{ title:'見習鯛魚燒師傅運勢', line:'第一條鯛魚燒是把好運先存起來！今天是學習日，為明天的大獎存了滿滿福氣。下次一定烤得金黃金黃！🍀', snack:'吃顆熱包子暖暖身', item:'鯛魚燒造型鑰匙圈 🗝️' },
+      king:{ title:'大發財運勢', line:'烤得金黃完美、一條不剩全部賣光！今天這份勤勞會為你打開財運大門。進來的錢通通抓得住，錢包會越來越飽滿 💰✨', snack:'金黃蜂蜜糖餅一袋', item:'金色存錢筒 🪙' }
     },
     btnSave:'📸 儲存營業日誌卡片', btnShare:'🔗 複製並分享連結', btnAgain:'🔄 再營業一次',
     cardMaking:'卡片製作中…', previewFail:'無法製作預覽',
@@ -937,6 +1016,9 @@ var customersEl = $('#customers');
 var paletteEl = $('#palette');
 var cardThumb = $('#card-thumb');
 var fortuneCard = $('#fortune-card');
+var fortuneKicker = $('#fortune-kicker');
+var kingBanner = $('#res-king-banner');
+var btnHome = $('#btn-home');
 
 /* populate decorative fish */
 (function(){
@@ -1098,6 +1180,7 @@ var running = false;
 var owner = '붕어빵 사장님';
 var selectedMat = 'batter';
 var money = 0, sold = 0, combo = 0, maxCombo = 0, lastSaleAt = -99999;
+var burnt = 0, wasted = 0;
 var soldBy = { redbean:0, custard:0, pizza:0 };
 var endAt = 0, startAt = 0, lastTickSec = -1;
 var customerSeq = 0;
@@ -1339,6 +1422,7 @@ function shakeMold(i){
 function burnSlot(i){
   var s = slots[i];
   if (s.state !== 'side1' && s.state !== 'side2') return;
+  burnt++;
   s.state = 'burnt'; s.fill = null; s.lastGolden = false;
   combo = 0; lastSaleAt = -99999;
   updateHUD();
@@ -1412,6 +1496,7 @@ function takeOut(i){
       if (el2) el2.classList.add('bump');
     }
   } else {
+    wasted++;
     sfx.err();
     toast(tpl(L.toastNoOrder, { name: f.emoji + ' ' + fillName(fillKey) }));
     renderSlot(i);
@@ -1536,7 +1621,7 @@ function showScreen(name){
 }
 
 function resetGame(){
-  money = 0; sold = 0; combo = 0; maxCombo = 0; lastSaleAt = -99999;
+  money = 0; sold = 0; combo = 0; maxCombo = 0; lastSaleAt = -99999; burnt = 0; wasted = 0;
   soldBy = { redbean:0, custard:0, pizza:0 };
   selectedMat = 'batter';
   lastTickSec = -1;
@@ -1584,18 +1669,27 @@ function computeFortuneKey(counts){
   return tops[0];
 }
 
+function isKingRun(soldCount, burntCount, wastedCount){
+  return burntCount === 0 && wastedCount === 0 && soldCount >= KING_MIN_SOLD;
+}
+
 function finishGame(){
   if (!running) return;
   running = false;
   var counts = { redbean:soldBy.redbean, custard:soldBy.custard, pizza:soldBy.pizza };
+  var normalFortune = computeFortuneKey(counts);
+  var king = isKingRun(sold, burnt, wasted);
   result = {
     owner: owner,
     money: money,
     sold: sold,
     maxCombo: maxCombo,
     counts: counts,
+    burnt: burnt,
+    wasted: wasted,
+    king: king,
     gradeKey: gradeKeyFor(money),
-    fortuneKey: computeFortuneKey(counts),
+    fortuneKey: king ? 'king' : normalFortune,
     date: new Date()
   };
   ga('game_complete', {
@@ -1603,7 +1697,10 @@ function finishGame(){
     sold: sold,
     max_combo: maxCombo,
     grade: result.gradeKey,
-    top_fill: result.fortuneKey,
+    top_fill: normalFortune,
+    burnt: burnt,
+    wasted: wasted,
+    king: king ? 1 : 0,
     lang: curLang
   });
   sfx.finish();
@@ -1614,17 +1711,27 @@ function finishGame(){
   });
 }
 
+function fortuneFillColor(key){
+  if (key === 'king') return FORTUNE_COLOR_KING;
+  if (FILLS[key]) return FILLS[key].color;
+  return key === 'allrounder' ? '#E8A44A' : '#C99A55';
+}
+
 function fillResultUI(){
   var R = result;
   if (!R) return;
   var g = L['grade_' + R.gradeKey];
   var fo = L.fortunes[R.fortuneKey];
+  var isKing = !!R.king;
   $('#res-grade-emoji').textContent = GRADE_EMOJI[R.gradeKey];
   $('#res-grade-title').textContent = g.title;
   $('#res-grade-desc').textContent = g.desc;
   $('#res-money').textContent = fmtMoney(R.money, curLang);
   $('#res-sold').textContent = fmtSold(R.sold, curLang);
   $('#res-combo').textContent = String(R.maxCombo);
+  kingBanner.hidden = !isKing;
+  fortuneCard.classList.toggle('king', isKing);
+  fortuneKicker.textContent = isKing ? L.fortuneKickerKing : L.fortuneKicker;
   $('#res-fortune-title').textContent = FORTUNE_EMOJI[R.fortuneKey] + ' ' + fo.title;
   $('#res-fortune-line').textContent = fo.line;
   $('#res-fortune-snack').textContent = fo.snack;
@@ -1634,7 +1741,7 @@ function fillResultUI(){
     ? L.fortune_mixNone
     : (L.fortune_mix + (curLang === 'ja' || curLang === 'zh' ? '：' : ': ') + mixText(R.counts));
   // color fortune fish
-  var fillColor = FILLS[R.fortuneKey] ? FILLS[R.fortuneKey].color : (R.fortuneKey === 'allrounder' ? '#E8A44A' : '#C99A55');
+  var fillColor = fortuneFillColor(R.fortuneKey);
   var ff = document.querySelector('.js-fortune-fish');
   if (ff) ff.style.setProperty('--fill', fillColor);
   fortuneCard.style.setProperty('--fill', fillColor);
@@ -1642,10 +1749,23 @@ function fillResultUI(){
   cardThumb.textContent = L.cardMaking;
 }
 
-/* ================= start / retry / share / save ================= */
+/* ================= start / retry / home / share / save ================= */
+function goHome(){
+  var wasRunning = running;
+  running = false;
+  if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+  toastEl.classList.remove('show');
+  fx.innerHTML = '';
+  langModal.hidden = true;
+  screens.game.classList.remove('shake');
+  resetGame();
+  showScreen('start');
+  if (wasRunning) ga('game_home', { lang: curLang });
+}
 btnStart.addEventListener('click', function(){ startGame(); });
 nameInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); startGame(); } });
 btnAgain.addEventListener('click', function(){ startGame(); });
+btnHome.addEventListener('click', goHome);
 
 /* ---------- fonts ---------- */
 function ensureFonts(){
@@ -1753,7 +1873,7 @@ function buildCardCanvas(){
   x.strokeStyle = 'rgba(185,106,32,.35)'; x.lineWidth = 3; rrect(x, 52, 52, W - 104, H - 104, 32); x.stroke();
 
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  var fortuneFill = FILLS[R.fortuneKey] ? FILLS[R.fortuneKey].color : (R.fortuneKey === 'allrounder' ? '#E8A44A' : '#C99A55');
+  var fortuneFill = fortuneFillColor(R.fortuneKey);
 
   // header
   x.fillStyle = '#8E4A15'; x.font = cardBodyFont(700, 32);
@@ -1797,10 +1917,20 @@ function buildCardCanvas(){
 
   // fortune box
   x.fillStyle = '#FFF7E8'; rrect(x, 90, 620, 900, 588, 36); x.fill();
-  x.strokeStyle = '#D89A50'; x.lineWidth = 5; x.setLineDash([14, 10]); rrect(x, 90, 620, 900, 588, 36); x.stroke(); x.setLineDash([]);
+  x.strokeStyle = R.king ? '#E0A020' : '#D89A50'; x.lineWidth = 5; x.setLineDash([14, 10]); rrect(x, 90, 620, 900, 588, 36); x.stroke(); x.setLineDash([]);
 
-  x.fillStyle = '#B9521E'; x.font = cardTitleFont(38);
-  x.fillText(L.fortuneKicker, W / 2, 686, 800);
+  if (R.king) {
+    // golden king ribbon: "다 팔았네요! 장사왕입니다!"
+    var rb = x.createLinearGradient(0, 640, 0, 704);
+    rb.addColorStop(0, '#FFF2A8'); rb.addColorStop(0.55, '#FFD257'); rb.addColorStop(1, '#F0B125');
+    x.fillStyle = rb; rrect(x, 180, 640, 720, 64, 32); x.fill();
+    x.strokeStyle = '#B9781A'; x.lineWidth = 5; rrect(x, 180, 640, 720, 64, 32); x.stroke();
+    x.fillStyle = '#7B2D26'; x.font = cardTitleFont(36);
+    x.fillText('👑 ' + L.kingTitle, W / 2, 683, 650);
+  } else {
+    x.fillStyle = '#B9521E'; x.font = cardTitleFont(38);
+    x.fillText(L.fortuneKicker, W / 2, 686, 800);
+  }
   x.fillStyle = '#7B2D26'; x.font = cardTitleFont(46);
   x.fillText(FORTUNE_EMOJI[R.fortuneKey] + ' ' + fo.title, W / 2, 748, 820);
 
@@ -1916,7 +2046,7 @@ function legacyCopy(text){
 function shareResult(){
   if (!result) return;
   var R = result;
-  var text = tpl(L.shareText, {
+  var text = (R.king ? L.shareKing + '\n' : '') + tpl(L.shareText, {
     sold: fmtSold(R.sold, curLang),
     money: fmtMoney(R.money, curLang),
     grade: L['grade_' + R.gradeKey].title,
@@ -1962,6 +2092,7 @@ window.__bpState = function(){
   return {
     screen: screenName, running: running, owner: owner, selectedMat: selectedMat,
     lang: curLang, money: money, sold: sold, combo: combo, maxCombo: maxCombo, soldBy: soldBy,
+    burnt: burnt, wasted: wasted,
     remainingMs: running ? Math.max(0, endAt - now) : 0,
     slots: slots.map(function(s){
       return { state:s.state, fill:s.fill, t: (s.state === 'side1' || s.state === 'side2') ? Math.round(now - s.t0) : 0 };
@@ -1969,6 +2100,7 @@ window.__bpState = function(){
     customers: customers.map(function(c){ return { fill:c.fill, remaining:c.remaining, leaving:c.leaving }; }),
     fortune: result ? result.fortuneKey : null,
     grade: result ? result.gradeKey : null,
+    king: result ? !!result.king : null,
     hasCard: !!(result && result.cardUrl)
   };
 };
