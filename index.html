@@ -58,7 +58,9 @@ html[lang="ja"] .fill-chip, html[lang^="zh"] .fill-chip,
 html[lang="ja"] .home-btn, html[lang^="zh"] .home-btn,
 html[lang="ja"] .king-title, html[lang^="zh"] .king-title,
 html[lang="ja"] .king-sub, html[lang^="zh"] .king-sub,
-html[lang="ja"] .king-hint, html[lang^="zh"] .king-hint{font-weight:800;}
+html[lang="ja"] .king-hint, html[lang^="zh"] .king-hint,
+html[lang="ja"] .coupang-box .cb-note, html[lang^="zh"] .coupang-box .cb-note,
+html[lang="ja"] .coupang-box .cb-btn, html[lang^="zh"] .coupang-box .cb-btn{font-weight:800;}
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
 html,body{height:100%; margin:0;}
 body{
@@ -441,6 +443,38 @@ button{font-family:inherit;}
 .btn-ghost:active{transform:translateY(2px); box-shadow:0 1px 0 #D9A45E;}
 #screen-result .threads-link{margin:2px auto 2px;}
 
+/* 쿠팡 파트너스 추천 */
+.coupang-box{
+  padding:11px 12px 9px; text-align:center;
+  border:2.5px solid #E0A85C; border-radius:20px;
+  background:linear-gradient(180deg,#FFF9EC 0%,#FFEAC4 100%);
+  box-shadow:0 4px 0 #D29A52, 0 8px 16px rgba(120,60,10,.10);
+}
+.coupang-box .cb-note{
+  display:inline-block; margin:0 0 9px; padding:4px 12px 3px;
+  font-family:var(--font-title); font-weight:400; font-size:14px; line-height:1.3; color:#7B2D26;
+  background:#FFE08A; border:2px solid #C9782E; border-radius:999px;
+  box-shadow:2px 2px 0 rgba(142,74,21,.35); transform:rotate(-1deg); word-break:keep-all;
+}
+.coupang-box .cb-btns{display:grid; gap:8px;}
+.coupang-box .cb-btn{
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  width:100%; min-height:48px; padding:9px 12px; border:0; border-radius:16px;
+  background:linear-gradient(180deg,#f6a63c,#e0682b); color:#fff;
+  font-family:var(--font-title); font-weight:400; font-size:clamp(14.5px,4.2vw,17px); line-height:1.25; letter-spacing:-.01em;
+  text-decoration:none; box-shadow:0 4px 0 #a8461a; word-break:keep-all;
+  transition:transform .08s, box-shadow .08s, filter .15s;
+}
+.coupang-box .cb-btn:hover{filter:brightness(1.06);}
+.coupang-box .cb-btn:active{transform:translateY(3px); box-shadow:0 1px 0 #a8461a;}
+.coupang-box .cb-btn:focus-visible{outline:3px solid #7B2D26; outline-offset:3px;}
+.coupang-box .cb-btn.cb-honey{
+  background:linear-gradient(180deg,#F7C759,#E9A02E); color:#5A2D12; box-shadow:0 4px 0 #B0721C;
+}
+.coupang-box .cb-btn.cb-honey:active{box-shadow:0 1px 0 #B0721C;}
+.coupang-box .cb-arrow{font-size:13px; opacity:.9; flex:0 0 auto;}
+.coupang-box .cb-disclosure{margin:9px 2px 0; font-size:11px; line-height:1.45; color:#7a5a3e; word-break:keep-all;}
+
 /* toast & float text */
 #toast{
   position:absolute; left:50%; bottom:112px; transform:translate(-50%,12px); z-index:60;
@@ -583,6 +617,18 @@ button{font-family:inherit;}
         <button id="btn-again" type="button" class="btn-ghost" data-i18n="btnAgain">🔄 다시 영업하기</button>
       </div>
     </div>
+    <aside class="coupang-box" aria-label="쿠팡 파트너스 추천">
+      <p class="cb-note" data-i18n="coupangNote">🥟 오늘의 운세와 어울리는 겨울 간식 추천</p>
+      <div class="cb-btns">
+        <a class="cb-btn" data-coupang="bungeoppang" href="https://link.coupang.com/a/jEmjLTyaAe" target="_blank" rel="noopener noreferrer sponsored">
+          <span data-i18n="coupangBtnFish">🐟 꼬리까지 가득 찬 붕어빵 보러가기</span><span class="cb-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="cb-btn cb-honey" data-coupang="hotteok" href="https://link.coupang.com/a/jEmnEdbpzo" target="_blank" rel="noopener noreferrer sponsored">
+          <span data-i18n="coupangBtnHotteok">🍯 달달한 겨울 간식 꿀호떡 보러가기</span><span class="cb-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="cb-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </aside>
     <a class="threads-link" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener" data-i18n="threadsLink">🧵 @ohoraaus 스레드 구경하기</a>
   </section>
 
@@ -679,6 +725,9 @@ var I18N = {
       none:{ title:'예비 붕집사 운세', line:'첫 붕어빵은 아껴둔 행운! 오늘은 배우는 날, 내일 대박을 위해 복을 저축했어요. 다음엔 꼭 노릇노릇 성공! 🍀', snack:'호빵 하나로 몸 녹이기', item:'붕어빵 모양 열쇠고리 🗝️' },
       king:{ title:'대박 부자되는 재물운', line:'노릇노릇 완벽하게 구워 하나도 남김없이 다 팔았네요! 오늘의 이 부지런함으로 재물운이 활짝 열려요. 들어오는 돈은 콕콕 붙잡고, 지갑은 점점 두둑해질 거예요 💰✨', snack:'금빛 꿀 호떡 한 봉지', item:'황금 저금통 🪙' }
     },
+    coupangNote:'🥟 오늘의 운세와 어울리는 겨울 간식 추천',
+    coupangBtnFish:'🐟 꼬리까지 가득 찬 붕어빵 보러가기',
+    coupangBtnHotteok:'🍯 달달한 겨울 간식 꿀호떡 보러가기',
     btnSave:'📸 영업 일지 카드 저장', btnShare:'🔗 링크 복사·공유하기', btnAgain:'🔄 다시 영업하기',
     cardMaking:'카드 만드는 중…', previewFail:'미리보기를 만들지 못했어요',
     savedToast:'영업 일지 카드가 저장됐어요! 📸', copiedToast:'링크가 복사됐어요! 📋', sharedToast:'공유 완료! 💌',
@@ -743,6 +792,9 @@ var I18N = {
       none:{ title:'Apprentice Fish-Bread Keeper', line:'Your first bungeoppang is luck saved up! Today was a day to learn — you banked fortune for tomorrow’s jackpot. Next time, golden success! 🍀', snack:'Warm up with a steamed bun', item:'Fish-shaped keyring 🗝️' },
       king:{ title:'Jackpot Wealth Fortune', line:'You baked them golden-perfect and sold out every single one! That spotless hustle swings your money luck wide open — cash that comes your way will stick, and your wallet is about to grow nice and full 💰✨', snack:'A bag of golden honey hotteok', item:'Golden piggy bank 🪙' }
     },
+    coupangNote:'🥟 Winter snacks that pair with today’s fortune',
+    coupangBtnFish:'🐟 Check Out Bungeoppang Stuffed to the Tail',
+    coupangBtnHotteok:'🍯 Check Out Honey Hotteok, a Sweet Winter Treat',
     btnSave:'📸 Save Journal Card', btnShare:'🔗 Copy · Share Link', btnAgain:'🔄 Open Again',
     cardMaking:'Making card…', previewFail:"Couldn't build preview",
     savedToast:'Daily journal card saved! 📸', copiedToast:'Link copied! 📋', sharedToast:'Shared! 💌',
@@ -807,6 +859,9 @@ var I18N = {
       none:{ title:'たい焼き見習いの運勢', line:'最初のたい焼きは取っておいた幸運！今日は学びの日、明日の大当たりのために福を貯金しました。次はきっとこんがり成功！🍀', snack:'ふかふか肉まんで体を温める', item:'たい焼き型キーホルダー 🗝️' },
       king:{ title:'大金運・大富豪占い', line:'こんがり完璧に焼き上げて、ひとつ残らず完売！今日のこの頑張りで金運が大きく開きます。入ってくるお金はしっかりつかまえて、お財布はどんどんふっくらしていくよ 💰✨', snack:'黄金のはちみつホットク一袋', item:'金色の貯金箱 🪙' }
     },
+    coupangNote:'🥟 今日の運勢と一緒に楽しむ冬のおやつ',
+    coupangBtnFish:'🐟 しっぽまでたっぷり たい焼きを見る',
+    coupangBtnHotteok:'🍯 甘〜い冬のおやつ はちみつホットクを見る',
     btnSave:'📸 営業日誌カードを保存', btnShare:'🔗 リンクをコピー・シェア', btnAgain:'🔄 もう一度営業',
     cardMaking:'カード作成中…', previewFail:'プレビューを作れませんでした',
     savedToast:'営業日誌カードを保存しました！📸', copiedToast:'リンクをコピーしました！📋', sharedToast:'シェア完了！💌',
@@ -871,6 +926,9 @@ var I18N = {
       none:{ title:'見習鯛魚燒師傅運勢', line:'第一條鯛魚燒是把好運先存起來！今天是學習日，為明天的大獎存了滿滿福氣。下次一定烤得金黃金黃！🍀', snack:'吃顆熱包子暖暖身', item:'鯛魚燒造型鑰匙圈 🗝️' },
       king:{ title:'大發財運勢', line:'烤得金黃完美、一條不剩全部賣光！今天這份勤勞會為你打開財運大門。進來的錢通通抓得住，錢包會越來越飽滿 💰✨', snack:'金黃蜂蜜糖餅一袋', item:'金色存錢筒 🪙' }
     },
+    coupangNote:'🥟 搭配今日運勢的冬季點心推薦',
+    coupangBtnFish:'🐟 尾巴也塞好塞滿的鯛魚燒這裡看',
+    coupangBtnHotteok:'🍯 甜甜的冬季點心 蜂蜜糖餅這裡看',
     btnSave:'📸 儲存營業日誌卡片', btnShare:'🔗 複製並分享連結', btnAgain:'🔄 再營業一次',
     cardMaking:'卡片製作中…', previewFail:'無法製作預覽',
     savedToast:'營業日誌卡片已儲存！📸', copiedToast:'已複製連結！📋', sharedToast:'分享完成！💌',
@@ -2076,6 +2134,18 @@ function shareResult(){
 
 btnSave.addEventListener('click', downloadCard);
 btnShare.addEventListener('click', shareResult);
+
+/* ================= 쿠팡 파트너스 추천 ================= */
+(function(){
+  var links = document.querySelectorAll('[data-coupang]');
+  for (var i = 0; i < links.length; i++) {
+    (function(a){
+      a.addEventListener('click', function(){
+        ga('coupang_click', { item: a.getAttribute('data-coupang'), lang: curLang });
+      });
+    })(links[i]);
+  }
+})();
 
 /* ================= init ================= */
 curLang = detectLang();
